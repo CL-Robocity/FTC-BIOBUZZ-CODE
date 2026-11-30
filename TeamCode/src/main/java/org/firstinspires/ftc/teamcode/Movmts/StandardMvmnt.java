@@ -23,7 +23,7 @@ public class StandardMvmnt {
 
     public void move(){
         double lX = gamepad.left_stick_x;
-        double lY = gamepad.left_stick_y;
+        double lY = -gamepad.left_stick_y;
         double rX = gamepad.right_stick_x;
         boolean left_bumper = gamepad.left_bumper;
         double left_trigger = gamepad.left_trigger;

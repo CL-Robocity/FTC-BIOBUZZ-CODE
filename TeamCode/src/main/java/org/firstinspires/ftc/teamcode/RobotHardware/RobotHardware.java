@@ -23,6 +23,10 @@ public class RobotHardware{
     public DcMotor rfD; // destro avanti
     public DcMotor rbD; // destro dietro
     public GoBildaPinpointDriver pinpoint;
+    public Servo turretservo; //servomotore per torretta di prova
+
+
+
 
 
 
@@ -82,17 +86,26 @@ public class RobotHardware{
         rbD.setDirection(DcMotor.Direction.FORWARD);
 
         // set per runnare i motori
-        lfD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        lbD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        rbD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        rfD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        lfD.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        lbD.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        rbD.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        rfD.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
         // set movimento a potenza 0
         lfD.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         lbD.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         rfD.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         rbD.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-    }
 
+
+
+        // riconoscimento servomotori
+        turretservo = hwmp.get(Servo.class, "ts");
+
+
+
+
+
+    }
 
 }

@@ -24,3 +24,8 @@ Firma: ZENO
 Aggiunta al `README.md` la sezione "Mappatura controller", da completare, con le tabelle per Gamepad 1 (guida) e Gamepad 2 (meccanismi). Nel Gamepad 1 sono già riportati i comandi presenti in `StandardMvmnt.java`.
 
 Firma: ZENO
+
+### Aggiunto file  "alignshoot e opmode testurnservo" - aggiunta
+Aggiunto il file con un primo prototipo FUNZIONANTE per tenere allineata un aletta di pollo con la rotazione del robot
+poche funzioni ma tutte fatte a mano, il codice è ancora disordinato ma funziona, poi è da aggiornare con il nuovo file rotoc che richiama tutte le classi ma prima bisogna fare il merge con la branch di marketo
+adesso aggiorno anche il readme
