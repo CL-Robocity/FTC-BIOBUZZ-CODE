@@ -15,7 +15,7 @@ Firma: ZENO
 
 ### Scrittura README.md – aggiunta
 
-Scritto il `README.md`, che era vuoto: struttura del progetto, descrizione di classi e funzioni dei package `Movmts` e `Hardware`, e tabella dei valori da calibrare a robot finito (offset e direzioni del Pinpoint, direzioni dei motori, velocità standard e zone morte degli stick). La sezione del package `autonomus` è lasciata come "da completare", perché la sua documentazione verrà aggiunta quando il codice sarà implementato.
+Scritto il `README.md`, che era vuoto: struttura del progetto, descrizione di classi e funzioni dei package `Movmts` e `RobotHardware`, e tabella dei valori da calibrare a robot finito (offset e direzioni del Pinpoint, direzioni dei motori, velocità standard e zone morte degli stick). La sezione del package `autonomus` è lasciata come "da completare", perché la sua documentazione verrà aggiunta quando il codice sarà implementato.
 
 Firma: ZENO
 
@@ -47,3 +47,11 @@ richiama solo a robot --> robot c'ha all'interno richiami di 3 classi:
 3. StandardMvmnt
 
 Firma: MARCHETTO
+
+
+### Aggiunto file  "alignshoot e opmode testurnservo" - aggiunta
+Aggiunto il file con un primo prototipo FUNZIONANTE per tenere allineata un aletta di pollo con la rotazione del robot
+poche funzioni ma tutte fatte a mano, il codice è ancora disordinato ma funziona, poi è da aggiornare con il nuovo file rotoc che richiama tutte le classi ma prima bisogna fare il merge con la branch di marketo
+adesso aggiorno anche il readme
+
+Firma: ZENO

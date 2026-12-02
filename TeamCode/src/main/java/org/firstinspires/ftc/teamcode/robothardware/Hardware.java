@@ -18,6 +18,10 @@ public class Hardware {
     public DcMotor rfD; // destro avanti
     public DcMotor rbD; // destro dietro
     public GoBildaPinpointDriver pinpoint;
+    public Servo turretservo; //servomotore per torretta di prova
+
+
+
 
 
 
@@ -87,7 +91,16 @@ public class Hardware {
         lbD.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         rfD.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         rbD.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-    }
 
+
+
+        // riconoscimento servomotori
+        turretservo = hwmp.get(Servo.class, "ts");
+
+
+
+
+
+    }
 
 }
