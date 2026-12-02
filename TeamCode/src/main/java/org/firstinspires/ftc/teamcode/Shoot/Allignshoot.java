@@ -4,17 +4,13 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 import static java.lang.Math.abs;
 
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
-import org.firstinspires.ftc.teamcode.RobotHardware.RobotHardware;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
-import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
-
-
+import org.firstinspires.ftc.teamcode.robothardware.Hardware;
 
 
 public class Allignshoot {
-    private final RobotHardware robot;
+    private final Hardware robot;
 
     // dimensioni campo in mm (366 cm x 366 cm)
     public static final double FIELD_DIMENSION_X = 3660;
@@ -34,8 +30,8 @@ public class Allignshoot {
         h = p.getHeading(AngleUnit.DEGREES);
     }
 
-    public Allignshoot(RobotHardware robotHardware) {
-        this.robot = robotHardware;
+    public Allignshoot(Hardware robot) {
+        this.robot = robot;
     }
 
     public double currentangle(double servoactualposition)
