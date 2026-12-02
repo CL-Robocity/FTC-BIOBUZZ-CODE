@@ -55,3 +55,6 @@ poche funzioni ma tutte fatte a mano, il codice è ancora disordinato ma funzion
 adesso aggiorno anche il readme
 
 Firma: ZENO
+
+### Merge delle branch opmodes e testservogira in unica branch test-opmodes-giroservo
+Le ho solamente unite e corretto i vari errori di sintassi che si erano formati col merge, ho anche messo tutto dentro robot così da avere un programma pulito e ordinato
