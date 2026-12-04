@@ -1,12 +1,12 @@
 package org.firstinspires.ftc.teamcode.movmts;
 
 
+import org.firstinspires.ftc.teamcode.robot_hardware.Hardware;
 import com.qualcomm.robotcore.hardware.Gamepad;
 
-import org.firstinspires.ftc.teamcode.robot_hardware.Hardware;
-
 public class StandardMvmnt {
-    double SPEED = 1;
+
+    double  SPEED = 0.5;
     double speed = SPEED;
 
     public void move(Gamepad gamepad, Hardware robot) {
