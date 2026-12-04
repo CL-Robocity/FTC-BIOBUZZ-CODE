@@ -1,10 +1,10 @@
-package org.firstinspires.ftc.teamcode.RobotHardware;
+package org.firstinspires.ftc.teamcode.robot_hardware.vision;
 
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
-public class Vision {
+public class LimeLight {
 
     ///----------------------------------------* LIMELIGHT *----------------------------------------
 
@@ -23,7 +23,7 @@ public class Vision {
     private final Limelight3A limelight;
 
 
-    public Vision(HardwareMap hw) {
+    public LimeLight(HardwareMap hw) {
         limelight = hw.tryGet(Limelight3A.class, "limelight");
         if (limelight != null) {
             limelight.setPollRateHz(100);

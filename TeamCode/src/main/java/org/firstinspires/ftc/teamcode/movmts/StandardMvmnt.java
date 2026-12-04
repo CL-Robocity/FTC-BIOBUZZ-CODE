@@ -1,7 +1,7 @@
-package org.firstinspires.ftc.teamcode.Movmts;
+package org.firstinspires.ftc.teamcode.movmts;
 
 
-import org.firstinspires.ftc.teamcode.RobotHardware.Hardware;
+import org.firstinspires.ftc.teamcode.robot_hardware.Hardware;
 import com.qualcomm.robotcore.hardware.Gamepad;
 
 public class StandardMvmnt {
