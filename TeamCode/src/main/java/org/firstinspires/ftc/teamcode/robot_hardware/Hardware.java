@@ -1,18 +1,17 @@
-package org.firstinspires.ftc.teamcode.robothardware;
+package org.firstinspires.ftc.teamcode.robot_hardware;
 
-import com.qualcomm.robotcore.hardware.DcMotor;
-
-import org.firstinspires.ftc.robotcore.external.Telemetry;
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
-import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
-
-
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
+
 public class Hardware {
     //costruttore di classe
-    public Hardware(){}
+    public Hardware() {
+    }
 
     // variabile motori di movimento
     public DcMotor lfD; // sinistro avanti
@@ -23,11 +22,7 @@ public class Hardware {
     public Servo turretservo; //servomotore per torretta di prova
 
 
-
-
-
-
-    public Hardware(HardwareMap hwmp, Telemetry telemetry) throws InterruptedException{
+    public Hardware(HardwareMap hwmp, Telemetry telemetry) throws InterruptedException {
 
         // ================= PINPOINT =================
         pinpoint = hwmp.get(
@@ -95,12 +90,8 @@ public class Hardware {
         rbD.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
 
-
         // riconoscimento servomotori
         turretservo = hwmp.get(Servo.class, "ts");
-
-
-
 
 
     }

@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.robothardware;
+package org.firstinspires.ftc.teamcode.robot_hardware;
 
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
@@ -6,7 +6,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class Vision {
 
-    ///----------------------------------------* LIMELIGHT *----------------------------------------
+    /// ----------------------------------------* LIMELIGHT *----------------------------------------
 
     public int currentPipeLine = 1;
     private boolean valid = false;
@@ -31,7 +31,7 @@ public class Vision {
                 limelight1.setPollRateHz(100);
                 pipeLineSwitch(1); // 1 = red, 2 = blue, 3 = yellow
             }
-        }catch (Exception e){
+        } catch (Exception e) {
             limelight1 = null;
         }
         limelight = limelight1;
@@ -40,40 +40,46 @@ public class Vision {
 
     public void start() {
         if (limelight == null) return;
-        try { limelight.start(); } catch (Exception ignored) {}
+        try {
+            limelight.start();
+        } catch (Exception ignored) {
+        }
     }
 
 
     public void stop() {
         if (limelight == null) return;
-        try { limelight.stop(); } catch (Exception ignored) {}
+        try {
+            limelight.stop();
+        } catch (Exception ignored) {
+        }
     }
 
 
     public void pipeLineSwitch(int i) {
         if (limelight == null) return;
         else {
-        limelight.pipelineSwitch(i);
-        currentPipeLine = i;
+            limelight.pipelineSwitch(i);
+            currentPipeLine = i;
         }
     }
 
 
-    private double computeDistance(double tyDeg){
+    private double computeDistance(double tyDeg) {
 
-        double angolo = Math.toRadians(ANGOLO_CAMERA-tyDeg);
+        double angolo = Math.toRadians(ANGOLO_CAMERA - tyDeg);
         if (angolo <= 0.01) return distance = Double.NaN;
-        return (ALTEZZA_CAMERA-ALTEZZA_PALLINA)/Math.tan(angolo);
+        return (ALTEZZA_CAMERA - ALTEZZA_PALLINA) / Math.tan(angolo);
     }
 
 
-    public void update(){
+    public void update() {
         if (limelight == null) return;
         else {
             LLResult result = limelight.getLatestResult();
             valid = result != null && result.isValid();
 
-            if (valid){
+            if (valid) {
                 tx = result.getTx();
                 ty = result.getTy();
                 ta = result.getTa();
@@ -85,19 +91,23 @@ public class Vision {
     }
 
 
-    public boolean isAvailable(){
+    public boolean isAvailable() {
         return valid && !Double.isNaN(distance);
     }
-    public double getTx(){
+
+    public double getTx() {
         return tx;
     }
-    public double getTy(){
+
+    public double getTy() {
         return ty;
     }
-    public double getTa(){
+
+    public double getTa() {
         return ta;
     }
-    public double getDistance (){
+
+    public double getDistance() {
         return distance;
     }
 

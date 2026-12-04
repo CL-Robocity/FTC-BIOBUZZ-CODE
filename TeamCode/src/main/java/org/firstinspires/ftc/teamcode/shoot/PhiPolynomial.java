@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Shoot;
+package org.firstinspires.ftc.teamcode.shoot;
 
 public final class PhiPolynomial {
 

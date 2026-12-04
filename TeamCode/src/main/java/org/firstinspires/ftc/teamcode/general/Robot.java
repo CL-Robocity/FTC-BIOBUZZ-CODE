@@ -3,13 +3,14 @@ package org.firstinspires.ftc.teamcode.general;
 import android.annotation.SuppressLint;
 
 import com.qualcomm.robotcore.hardware.HardwareMap;
-import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.firstinspires.ftc.teamcode.Shoot.Allignshoot;
-import org.firstinspires.ftc.teamcode.movmts.StandardMvmnt;
-import org.firstinspires.ftc.teamcode.robothardware.Hardware;
-import org.firstinspires.ftc.teamcode.robothardware.Vision;
 
-public class Robot{
+import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.teamcode.movmts.StandardMvmnt;
+import org.firstinspires.ftc.teamcode.robot_hardware.Hardware;
+import org.firstinspires.ftc.teamcode.robot_hardware.Vision;
+import org.firstinspires.ftc.teamcode.shoot.Allignshoot;
+
+public class Robot {
 
     public Hardware hardware;
     public Vision vision;
@@ -18,23 +19,23 @@ public class Robot{
 
     @SuppressLint("NotConstructor")
 
-    public Robot(HardwareMap hw, Telemetry telemetry) throws InterruptedException{
+    public Robot(HardwareMap hw, Telemetry telemetry) throws InterruptedException {
         hardware = new Hardware(hw, telemetry);
         vision = new Vision(hw);
         align = new Allignshoot(hardware);
     }
 
-    public void Update(){
+    public void Update() {
         vision.update();
         align.updatePose();
         hardware.pinpoint.update();
     }
 
-    public void Start(){
+    public void Start() {
         vision.start();
     }
 
-    public void Stop(){
+    public void Stop() {
         vision.stop();
     }
 }

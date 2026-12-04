@@ -1,12 +1,10 @@
-package org.firstinspires.ftc.teamcode.Shoot;
+package org.firstinspires.ftc.teamcode.shoot;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-import static java.lang.Math.abs;
-
-import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
-import org.firstinspires.ftc.teamcode.robothardware.Hardware;
+import org.firstinspires.ftc.teamcode.robot_hardware.Hardware;
 
 
 public class Allignshoot {
@@ -34,26 +32,25 @@ public class Allignshoot {
         this.robot = robot;
     }
 
-    public double currentangle(double servoactualposition)
-    {
+    public double currentangle(double servoactualposition) {
         double currentturretangle = 0.5;//????
         return currentturretangle;
     }
 
-    public  double closestEquivalent(double target, double current)
-    {
+    public double closestEquivalent(double target, double current) {
 
 
-            while (target - current > 180) target = target-360;
-            while (target - current < -180) target = target+360;
+        while (target - current > 180) target = target - 360;
+        while (target - current < -180) target = target + 360;
 
 
-            //if perche un controllo è sufficente a riportarlo a valori validi
-            if (target>TURRET_LIMIT_DEG) target = target-360;
-            if (target<-TURRET_LIMIT_DEG) target = target+360;
+        //if perche un controllo è sufficente a riportarlo a valori validi
+        if (target > TURRET_LIMIT_DEG) target = target - 360;
+        if (target < -TURRET_LIMIT_DEG) target = target + 360;
 
         return target;
     }
+
     public void turnservo(Telemetry telemetry) {
         updatePose();
         double target = -h; //-h per compensare la rotazione del tobot
@@ -66,26 +63,17 @@ public class Allignshoot {
         robot.turretservo.setPosition(pos);
 
         telemetry.addData("posizione X", x);
-        telemetry.addData("posizione Y",y);
+        telemetry.addData("posizione Y", y);
         telemetry.addData("angolo robot", h);
         telemetry.addData("servo", pos);
         telemetry.addData("turretAngle", turretAngle);
     }
-        //pse2d eperche da valori gia normalizzati
+    //pse2d eperche da valori gia normalizzati
 
     /*Cosa controllare venerdì al banco
 
 Con la torretta fisicamente dritta all'avvio e robot fermo, turretAngle deve restare a 0 e pos a 0.5.
 */
-
-
-
-
-
-
-
-
-
 
 
 }

@@ -4,17 +4,17 @@ import com.pedropathing.follower.Follower;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.teamcode.robothardware.Hardware;
+import org.firstinspires.ftc.teamcode.robot_hardware.Hardware;
 
 public class ActionHandler {
 
-    private final LinearOpMode  op;
+    private final LinearOpMode op;
     private final Hardware robot;
-    private final Follower      follower;
+    private final Follower follower;
 
     public ActionHandler(LinearOpMode op, Hardware robot, Follower follower) {
-        this.op       = op;
-        this.robot    = robot;
+        this.op = op;
+        this.robot = robot;
         this.follower = follower;
     }
 

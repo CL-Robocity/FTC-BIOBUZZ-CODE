@@ -1,6 +1,6 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
-import static org.firstinspires.ftc.teamcode.Shoot.Allignshoot.SERVO_CENTER;//serve per l'avvio
+import static org.firstinspires.ftc.teamcode.shoot.Allignshoot.SERVO_CENTER;//serve per l'avvio
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -18,7 +18,7 @@ public class Testturnservo extends LinearOpMode {
     public void runOpMode() throws InterruptedException {
 
         try {
-            robot = new Robot(hardwareMap,telemetry);
+            robot = new Robot(hardwareMap, telemetry);
             telemetry.addLine("La vespa è in moto e pronta a partire!");
             telemetry.update();
 
@@ -35,7 +35,6 @@ public class Testturnservo extends LinearOpMode {
         waitForStart();
 
 
-
         while (opModeIsActive()) {
             robot.Update();
 
@@ -44,13 +43,12 @@ public class Testturnservo extends LinearOpMode {
             robot.align.turnservo(telemetry);
             robot.standardMvmnt.move(gamepad1, robot.hardware);
             telemetry.update();
-            
-            if(System.currentTimeMillis()-tempo>maxtime)
-            {
-                maxtime=(long) (System.currentTimeMillis()-time);
+
+            if (System.currentTimeMillis() - tempo > maxtime) {
+                maxtime = (long) (System.currentTimeMillis() - time);
             }
-            telemetry.addData("tempo loop", System.currentTimeMillis()-tempo);
-            telemetry.addData("loop più lungo",maxtime);
+            telemetry.addData("tempo loop", System.currentTimeMillis() - tempo);
+            telemetry.addData("loop più lungo", maxtime);
         }
     }
 }

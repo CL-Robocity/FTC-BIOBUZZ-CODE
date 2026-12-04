@@ -1,15 +1,15 @@
 package org.firstinspires.ftc.teamcode.movmts;
 
 
-import org.firstinspires.ftc.teamcode.robothardware.Hardware;
-
 import com.qualcomm.robotcore.hardware.Gamepad;
 
+import org.firstinspires.ftc.teamcode.robot_hardware.Hardware;
+
 public class StandardMvmnt {
-    double  SPEED = 1;
+    double SPEED = 1;
     double speed = SPEED;
 
-    public void move(Gamepad gamepad, Hardware robot){
+    public void move(Gamepad gamepad, Hardware robot) {
         double lX = gamepad.left_stick_x;
         double lY = -gamepad.left_stick_y;
         double rX = gamepad.right_stick_x;
@@ -38,7 +38,7 @@ public class StandardMvmnt {
     //--------------------------------------------
     //       CONTROLLO VELOCITA DI MOVIMENTO
     //--------------------------------------------
-    private void speedControl(boolean left_bumper, double left_trigger){
+    private void speedControl(boolean left_bumper, double left_trigger) {
         if (left_bumper) {
             speed = 1; // l1  --> velocità massima --> potenza 1
         } else if (left_trigger >= 0.1) {
@@ -47,7 +47,6 @@ public class StandardMvmnt {
             speed = SPEED; // velocità standard di sistema
         }
     }
-
 
 
     //--------------------------------------------
