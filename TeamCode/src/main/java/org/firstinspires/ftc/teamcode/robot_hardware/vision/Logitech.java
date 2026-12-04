@@ -18,17 +18,20 @@ import org.firstinspires.ftc.vision.apriltag.AprilTagDetection;
 import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
 
 
-
-
 import java.util.ArrayList;
 import java.util.List;
-public class VisionLogitech {
 
-    private AprilTagProcessor aprilTagProcessor; /// analizza le immagini e trova i tag
-    private VisionPortal visionPortal; /// passa le immagini da analizzare
-    private List<AprilTagDetection> detectedTags = new ArrayList<>(); /// lista di tag visti
+public class Logitech {
+
+    private AprilTagProcessor aprilTagProcessor;
+    /// analizza le immagini e trova i tag
+    private VisionPortal visionPortal;
+    /// passa le immagini da analizzare
+    private List<AprilTagDetection> detectedTags = new ArrayList<>();
+    /// lista di tag visti
     private Telemetry telemetry;
-    public void init (HardwareMap hwMap, Telemetry telemetry){
+
+    public Logitech(HardwareMap hwMap, Telemetry telemetry) {
         this.telemetry = telemetry;
 
         aprilTagProcessor = new AprilTagProcessor.Builder() ///disegna sull'immagine della cam con l'ID
@@ -48,7 +51,7 @@ public class VisionLogitech {
         visionPortal = builder.build(); ///per farla partire
     }
 
-    public void update(){
+    public void update() {
         detectedTags = aprilTagProcessor.getDetections(); /// controlla i tag riconosciuti
     }
 
@@ -56,12 +59,12 @@ public class VisionLogitech {
         return detectedTags;
     }
 
-    ///restituisce il cluster con quel nome oppure null se non è visibile
-    public AprilTagClusterDetection getClusterByName(String name){
-        for (AprilTagDetection detection : detectedTags){
-            if (detection instanceof AprilTagClusterDetection){
+    /// restituisce il cluster con quel nome oppure null se non è visibile
+    public AprilTagClusterDetection getClusterByName(String name) {
+        for (AprilTagDetection detection : detectedTags) {
+            if (detection instanceof AprilTagClusterDetection) {
                 AprilTagClusterDetection cluster = (AprilTagClusterDetection) detection;
-                if (cluster.metadata.name.equalsIgnoreCase(name)){
+                if (cluster.metadata.name.equalsIgnoreCase(name)) {
                     return cluster;
                 }
             }
@@ -70,14 +73,14 @@ public class VisionLogitech {
     }
 
 
-    ///restituisce cluster dell'alleanza che è utilizzabile
+    /// restituisce cluster dell'alleanza che è utilizzabile
     /// Nessuno se non c'è
-    public AprilTagClusterDetection getScorableCluster(boolean redAlliance){
+    public AprilTagClusterDetection getScorableCluster(boolean redAlliance) {
         String prefix = redAlliance ? "R" : "B";
         AprilTagClusterDetection best = null;
 
-        for (AprilTagDetection detection : detectedTags){
-            if (!(detection instanceof AprilTagClusterDetection)){
+        for (AprilTagDetection detection : detectedTags) {
+            if (!(detection instanceof AprilTagClusterDetection)) {
                 continue;
             }
             AprilTagClusterDetection cluster = (AprilTagClusterDetection) detection;
@@ -85,15 +88,15 @@ public class VisionLogitech {
             boolean rightAlliance = cluster.metadata.name.toUpperCase().startsWith(prefix);
 
 
-            if(rightAlliance  && (best == null || cluster.percentClusterFound > best.percentClusterFound)){
+            if (rightAlliance && (best == null || cluster.percentClusterFound > best.percentClusterFound)) {
                 best = cluster;
             }
         }
         return best;
     }
 
-    public void stop(){
-        if(visionPortal != null){
+    public void stop() {
+        if (visionPortal != null) {
             visionPortal.close();
         }
     }

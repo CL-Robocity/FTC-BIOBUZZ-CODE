@@ -2,17 +2,18 @@ package org.firstinspires.ftc.teamcode.opmodes;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
 import org.firstinspires.ftc.teamcode.general.Robot;
 
-@TeleOp(name = "TeleOp - FTC",group = "OpModes")
+@TeleOp(name = "TeleOp - FTC", group = "OpModes")
 public class MainTeleOp extends LinearOpMode {
     @Override
-    public void runOpMode() throws InterruptedException{
+    public void runOpMode() throws InterruptedException {
 
         Robot robot;
 
         try {
-            robot = new Robot(hardwareMap,telemetry);
+            robot = new Robot(hardwareMap, telemetry);
             telemetry.addLine("La vespa è in moto e pronta a partire!");
             telemetry.update();
         } catch (Exception a) {
@@ -26,17 +27,17 @@ public class MainTeleOp extends LinearOpMode {
         waitForStart();
         robot.Start();
 
-        while (opModeIsActive()){
+        while (opModeIsActive()) {
             robot.Update();
 
             robot.standardMvmnt.move(gamepad1, robot.hardware);
 
 
-            robot.vision.pipeLineSwitch(1);
-            telemetry.addData("Colore palla riconosciuto",(robot.vision.currentPipeLine==1) ? "rosso"
-                    : (robot.vision.currentPipeLine==2) ? "Blu"
+            robot.limeLight.pipeLineSwitch(1);
+            telemetry.addData("Colore palla riconosciuto", (robot.limeLight.currentPipeLine == 1) ? "rosso"
+                    : (robot.limeLight.currentPipeLine == 2) ? "Blu"
                     : "Giallo");
-            telemetry.addData("Limelight", (robot.vision.isAvailable())?"attiva":"non collegata");
+            telemetry.addData("Limelight", (robot.limeLight.isAvailable()) ? "attiva" : "non collegata");
             telemetry.update();
         }
 
