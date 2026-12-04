@@ -4,8 +4,8 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.general.Robot;
-import org.firstinspires.ftc.teamcode.robot_hardware.vision.Logitech;
 import org.firstinspires.ftc.vision.apriltag.AprilTagClusterDetection;
+
 @TeleOp
 public class AprilTagLogitech extends LinearOpMode {
     Robot robot;
@@ -22,7 +22,6 @@ public class AprilTagLogitech extends LinearOpMode {
             robot.Update();
 
             telemetry.addData("Rilevamenti", robot.logitech.getDetectedTags().size()); ///num totale di tag visti al momento
-
 
 
             AprilTagClusterDetection target = robot.logitech.getScorableCluster(redAlliance); ///cerca il cluster

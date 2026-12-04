@@ -2,6 +2,8 @@ package org.firstinspires.ftc.teamcode.robot_hardware;
 
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
@@ -18,6 +20,7 @@ public class Hardware {
     public DcMotor lbD; // sinistro dietro
     public DcMotor rfD; // destro avanti
     public DcMotor rbD; // destro dietro
+    public DcMotorEx rfm, lfm; // motore destro e sinisyto flywheel
     public GoBildaPinpointDriver pinpoint;
     public Servo turretservo; //servomotore per torretta di prova
 
@@ -92,6 +95,21 @@ public class Hardware {
 
         // riconoscimento servomotori
         turretservo = hwmp.get(Servo.class, "ts");
+
+
+        // flywheel
+        rfm = hwmp.get(DcMotorEx.class, "rfm");
+        lfm = hwmp.get(DcMotorEx.class, "lfm");
+
+        lfm.setDirection(DcMotorEx.Direction.FORWARD);
+        rfm.setDirection(DcMotorEx.Direction.REVERSE);
+
+        lfm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        rfm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
+        lfm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        rfm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
 
 
     }

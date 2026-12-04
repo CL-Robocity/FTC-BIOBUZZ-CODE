@@ -7,9 +7,9 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.movmts.StandardMvmnt;
 import org.firstinspires.ftc.teamcode.robot_hardware.Hardware;
-import org.firstinspires.ftc.teamcode.robot_hardware.vision.LimeLight;
-import org.firstinspires.ftc.teamcode.robot_hardware.vision.Logitech;
 import org.firstinspires.ftc.teamcode.shoot.Allignshoot;
+import org.firstinspires.ftc.teamcode.vision.LimeLight;
+import org.firstinspires.ftc.teamcode.vision.Logitech;
 
 public class Robot {
 

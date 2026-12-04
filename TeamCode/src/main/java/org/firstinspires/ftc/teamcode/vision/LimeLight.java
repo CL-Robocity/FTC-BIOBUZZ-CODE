@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.robot_hardware.vision;
+package org.firstinspires.ftc.teamcode.vision;
 
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
@@ -6,7 +6,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class LimeLight {
 
-    ///----------------------------------------* LIMELIGHT *----------------------------------------
+    /// ----------------------------------------* LIMELIGHT *----------------------------------------
 
     public int currentPipeLine = 1;
     private boolean valid = false;
@@ -48,18 +48,18 @@ public class LimeLight {
     }
 
 
-    private double computeDistance(double tyDeg){
-        double angolo = Math.toRadians(ANGOLO_CAMERA-tyDeg);
+    private double computeDistance(double tyDeg) {
+        double angolo = Math.toRadians(ANGOLO_CAMERA - tyDeg);
         if (angolo <= 0.01) return distance = Double.NaN;
-        return (ALTEZZA_CAMERA-ALTEZZA_PALLINA)/Math.tan(angolo);
+        return (ALTEZZA_CAMERA - ALTEZZA_PALLINA) / Math.tan(angolo);
     }
 
 
-    public void update(){
+    public void update() {
         LLResult result = limelight.getLatestResult();
         valid = result != null && result.isValid();
 
-        if (valid){
+        if (valid) {
             tx = result.getTx();
             ty = result.getTy();
             ta = result.getTa();
@@ -70,19 +70,23 @@ public class LimeLight {
     }
 
 
-    public boolean isAvailable(){
+    public boolean isAvailable() {
         return valid && !Double.isNaN(distance);
     }
-    public double getTx(){
+
+    public double getTx() {
         return tx;
     }
-    public double getTy(){
+
+    public double getTy() {
         return ty;
     }
-    public double getTa(){
+
+    public double getTa() {
         return ta;
     }
-    public double getDistance (){
+
+    public double getDistance() {
         return distance;
     }
 
