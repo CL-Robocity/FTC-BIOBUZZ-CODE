@@ -3,7 +3,6 @@ package org.firstinspires.ftc.teamcode.robot_hardware;
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
@@ -25,10 +24,10 @@ public class Hardware {
     public Servo turretservo; //servomotore per torretta di prova
 
 
-    public Hardware(HardwareMap hwmp, Telemetry telemetry) throws InterruptedException {
+    public Hardware(HardwareMap hw, Telemetry telemetry) throws InterruptedException {
 
         // ================= PINPOINT =================
-        pinpoint = hwmp.get(
+        pinpoint = hw.get(
                 GoBildaPinpointDriver.class,
                 "pinpoint"
         );
@@ -68,10 +67,10 @@ public class Hardware {
         telemetry.addData("Pinpoint", "Configured");
 
         // riconoscimento motori di movimento
-        lfD = hwmp.get(DcMotor.class, "lf");
-        lbD = hwmp.get(DcMotor.class, "lb");
-        rfD = hwmp.get(DcMotor.class, "rf");
-        rbD = hwmp.get(DcMotor.class, "rb");
+        lfD = hw.get(DcMotor.class, "lf");
+        lbD = hw.get(DcMotor.class, "lb");
+        rfD = hw.get(DcMotor.class, "rf");
+        rbD = hw.get(DcMotor.class, "rb");
 
 
         // set direzione motori
@@ -94,12 +93,12 @@ public class Hardware {
 
 
         // riconoscimento servomotori
-        turretservo = hwmp.get(Servo.class, "ts");
+        turretservo = hw.get(Servo.class, "ts");
 
 
         // flywheel
-        rfm = hwmp.get(DcMotorEx.class, "rfm");
-        lfm = hwmp.get(DcMotorEx.class, "lfm");
+        rfm = hw.get(DcMotorEx.class, "rfm");
+        lfm = hw.get(DcMotorEx.class, "lfm");
 
         lfm.setDirection(DcMotorEx.Direction.FORWARD);
         rfm.setDirection(DcMotorEx.Direction.REVERSE);

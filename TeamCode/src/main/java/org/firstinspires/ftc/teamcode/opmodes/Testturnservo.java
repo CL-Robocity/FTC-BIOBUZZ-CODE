@@ -41,14 +41,15 @@ public class Testturnservo extends LinearOpMode {
             tempo = System.currentTimeMillis();
 
             robot.align.turnservo(telemetry);
-            robot.standardMvmnt.move(gamepad1, robot.hardware);
-            telemetry.update();
+            robot.standardMvmnt.move(gamepad1);
+
 
             if (System.currentTimeMillis() - tempo > maxtime) {
-                maxtime = (long) (System.currentTimeMillis() - time);
+                maxtime = (long) (System.currentTimeMillis() - tempo);
             }
             telemetry.addData("tempo loop", System.currentTimeMillis() - tempo);
             telemetry.addData("loop più lungo", maxtime);
+            telemetry.update();
         }
     }
 }

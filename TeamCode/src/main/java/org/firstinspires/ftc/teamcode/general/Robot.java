@@ -5,6 +5,7 @@ import android.annotation.SuppressLint;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.teamcode.mechanism.outtake.Flywheel;
 import org.firstinspires.ftc.teamcode.movmts.StandardMvmnt;
 import org.firstinspires.ftc.teamcode.robot_hardware.Hardware;
 import org.firstinspires.ftc.teamcode.shoot.Allignshoot;
@@ -16,8 +17,9 @@ public class Robot {
     public Hardware hardware;
     public LimeLight limeLight;
     public Allignshoot align;
-    public StandardMvmnt standardMvmnt = new StandardMvmnt();
+    public StandardMvmnt standardMvmnt;
     public Logitech logitech;
+    public Flywheel flywheel;
 
     @SuppressLint("NotConstructor")
 
@@ -26,12 +28,14 @@ public class Robot {
         limeLight = new LimeLight(hw);
         align = new Allignshoot(hardware);
         logitech = new Logitech(hw, telemetry);
+        flywheel = new Flywheel(hardware);
+        standardMvmnt = new StandardMvmnt(hardware);
     }
 
     public void Update() {
         limeLight.update();
-        align.updatePose();
         hardware.pinpoint.update();
+        align.updatePose();
         logitech.update();
     }
 

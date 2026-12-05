@@ -31,7 +31,7 @@ public class Logitech {
     /// lista di tag visti
     private Telemetry telemetry;
 
-    public Logitech(HardwareMap hwMap, Telemetry telemetry) {
+    public Logitech(HardwareMap hw, Telemetry telemetry) {
         this.telemetry = telemetry;
 
         aprilTagProcessor = new AprilTagProcessor.Builder() ///disegna sull'immagine della cam con l'ID
@@ -44,7 +44,7 @@ public class Logitech {
 
 
         VisionPortal.Builder builder = new VisionPortal.Builder();  ///sceglie la cam, imposta la risoluzione e collega il processore
-        builder.setCamera(hwMap.get(WebcamName.class, "Logitech"));
+        builder.setCamera(hw.get(WebcamName.class, "Logitech"));
         builder.setCameraResolution(new Size(640, 480));
         builder.addProcessor(aprilTagProcessor);
 

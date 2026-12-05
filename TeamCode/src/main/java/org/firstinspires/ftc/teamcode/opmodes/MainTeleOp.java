@@ -14,6 +14,7 @@ public class MainTeleOp extends LinearOpMode {
 
         try {
             robot = new Robot(hardwareMap, telemetry);
+            robot.limeLight.pipeLineSwitch(1);
             telemetry.addLine("La vespa è in moto e pronta a partire!");
             telemetry.update();
         } catch (Exception a) {
@@ -24,16 +25,17 @@ public class MainTeleOp extends LinearOpMode {
             return; // Termina l'op mode
         }
 
+
         waitForStart();
         robot.Start();
 
         while (opModeIsActive()) {
             robot.Update();
 
-            robot.standardMvmnt.move(gamepad1, robot.hardware);
+            robot.standardMvmnt.move(gamepad1);
 
 
-            robot.limeLight.pipeLineSwitch(1);
+
             telemetry.addData("Colore palla riconosciuto", (robot.limeLight.currentPipeLine == 1) ? "rosso"
                     : (robot.limeLight.currentPipeLine == 2) ? "Blu"
                     : "Giallo");

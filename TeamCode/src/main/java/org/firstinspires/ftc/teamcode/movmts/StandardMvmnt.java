@@ -5,11 +5,15 @@ import org.firstinspires.ftc.teamcode.robot_hardware.Hardware;
 import com.qualcomm.robotcore.hardware.Gamepad;
 
 public class StandardMvmnt {
-
+    Hardware hardware;
     double  SPEED = 0.5;
     double speed = SPEED;
 
-    public void move(Gamepad gamepad, Hardware robot) {
+    public StandardMvmnt(Hardware hardware){
+        this.hardware = hardware;
+    }
+
+    public void move(Gamepad gamepad) {
         double lX = gamepad.left_stick_x;
         double lY = -gamepad.left_stick_y;
         double rX = gamepad.right_stick_x;
@@ -29,10 +33,10 @@ public class StandardMvmnt {
 
         //definizione array motori e output movimento motori
         double[] MotArr = MotorOut(lX, lY, rX);
-        robot.lfD.setPower(MotArr[0] * speed);
-        robot.lbD.setPower(MotArr[1] * speed);
-        robot.rfD.setPower(MotArr[2] * speed);
-        robot.rbD.setPower(MotArr[3] * speed);
+        hardware.lfD.setPower(MotArr[0] * speed);
+        hardware.lbD.setPower(MotArr[1] * speed);
+        hardware.rfD.setPower(MotArr[2] * speed);
+        hardware.rbD.setPower(MotArr[3] * speed);
     }
 
     //--------------------------------------------
@@ -55,6 +59,7 @@ public class StandardMvmnt {
     private double[] MotorOut(double lX, double lY, double rX) {
         double rot = rX;
         double y = lY, x = lX;
+
         double lf = y + x + rot;
         double lb = y - x + rot;
         double rf = y - x - rot;
