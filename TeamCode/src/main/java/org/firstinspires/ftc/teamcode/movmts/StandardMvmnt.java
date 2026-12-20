@@ -1,33 +1,24 @@
 package org.firstinspires.ftc.teamcode.movmts;
 
-
+import org.firstinspires.ftc.teamcode.general.controller;
 import org.firstinspires.ftc.teamcode.robot_hardware.Hardware;
-import com.qualcomm.robotcore.hardware.Gamepad;
 
 public class StandardMvmnt {
 
-    double  SPEED = 0.5;
+    double SPEED = 0.5;
     double speed = SPEED;
 
-    public void move(Gamepad gamepad, Hardware robot) {
-        double lX = gamepad.left_stick_x;
-        double lY = -gamepad.left_stick_y;
-        double rX = gamepad.right_stick_x;
-        boolean left_bumper = gamepad.left_bumper;
-        double left_trigger = gamepad.left_trigger;
+    public void move(controller ctrl, Hardware robot) {
+        double lX = ctrl.strafe();
+        double lY = -ctrl.forward();   // l'inversione resta qui, come nel tuo codice originale
+        double rX = ctrl.turn();
 
-        //gestione velocità movimento
-        speedControl(left_bumper, left_trigger);
+        // gestione velocità movimento
+        speedControl(ctrl.accel(), ctrl.brake());
 
-        // set joystick sinistro
-        lX = Math.abs(lX) < .05 ? 0 : lX;
-        lY = Math.abs(lY) < .05 ? 0 : lY;
+        // la deadzone è già applicata da controller.shape()
 
-        // set joystick destro
-        rX = Math.abs(rX) < .05 ? 0 : rX;
-
-
-        //definizione array motori e output movimento motori
+        // definizione array motori e output movimento motori
         double[] MotArr = MotorOut(lX, lY, rX);
         robot.lfD.setPower(MotArr[0] * speed);
         robot.lbD.setPower(MotArr[1] * speed);
@@ -38,16 +29,15 @@ public class StandardMvmnt {
     //--------------------------------------------
     //       CONTROLLO VELOCITA DI MOVIMENTO
     //--------------------------------------------
-    private void speedControl(boolean left_bumper, double left_trigger) {
-        if (left_bumper) {
+    private void speedControl(boolean accel, double brake) {
+        if (accel) {
             speed = 1; // l1  --> velocità massima --> potenza 1
-        } else if (left_trigger >= 0.1) {
-            speed = (SPEED - 0.1) * (1 - left_trigger) + 0.1; // l2 --> frenata
+        } else if (brake >= 0.1) {
+            speed = (SPEED - 0.1) * (1 - brake) + 0.1; // l2 --> frenata
         } else {
             speed = SPEED; // velocità standard di sistema
         }
     }
-
 
     //--------------------------------------------
     //       CONTROLLO MOTORI MOVIMENTO
@@ -62,5 +52,4 @@ public class StandardMvmnt {
         double max = Math.max(1, Math.max(Math.abs(lf), Math.max(Math.abs(lb), Math.max(Math.abs(rf), Math.abs(rb)))));
         return new double[]{lf / max, lb / max, rf / max, rb / max};
     }
-
 }

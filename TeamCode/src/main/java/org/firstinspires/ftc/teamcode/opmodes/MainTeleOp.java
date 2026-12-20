@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.general.Robot;
+import org.firstinspires.ftc.teamcode.general.controller;
 
 @TeleOp(name = "TeleOp - FTC", group = "OpModes")
 public class MainTeleOp extends LinearOpMode {
@@ -24,13 +25,17 @@ public class MainTeleOp extends LinearOpMode {
             return; // Termina l'op mode
         }
 
+        controller ctrl = new controller(gamepad1, gamepad2);
+        ctrl.setMapping(controller.Mapping.SINGLEDRIVER);
+
         waitForStart();
         robot.Start();
 
         while (opModeIsActive()) {
             robot.Update();
+            ctrl.update();
 
-            robot.standardMvmnt.move(gamepad1, robot.hardware);
+            robot.standardMvmnt.move(ctrl, robot.hardware);
 
 
             robot.limeLight.pipeLineSwitch(1);

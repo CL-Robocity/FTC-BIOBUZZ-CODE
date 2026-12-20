@@ -21,6 +21,7 @@ public class Allignshoot {
     private double turretAngle = 0;
 
 
+
     public void updatePose() {
         Pose2D p = robot.pinpoint.getPosition();
         x = p.getX(DistanceUnit.MM);
