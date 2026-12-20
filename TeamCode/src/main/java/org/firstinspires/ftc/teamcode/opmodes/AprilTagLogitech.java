@@ -1,10 +1,13 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
+import com.acmerobotics.dashboard.FtcDashboard;
+import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.general.Robot;
 import org.firstinspires.ftc.vision.apriltag.AprilTagClusterDetection;
+
 
 @TeleOp
 public class AprilTagLogitech extends LinearOpMode {
@@ -12,7 +15,9 @@ public class AprilTagLogitech extends LinearOpMode {
 
     @Override
     public void runOpMode() throws InterruptedException {
+        telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
         robot = new Robot(hardwareMap, telemetry);
+
         boolean redAlliance = true; ///alleanza di default è la rossa
 
 
@@ -21,6 +26,7 @@ public class AprilTagLogitech extends LinearOpMode {
 
         while (opModeIsActive()) {
             robot.Update();
+
 
             telemetry.addData("Rilevamenti", robot.logitech.getDetectedTags().size()); ///num totale di tag visti al momento
 

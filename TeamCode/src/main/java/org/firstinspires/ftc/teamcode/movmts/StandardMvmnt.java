@@ -2,26 +2,25 @@ package org.firstinspires.ftc.teamcode.movmts;
 
 
 import org.firstinspires.ftc.teamcode.robot_hardware.Hardware;
-import com.qualcomm.robotcore.hardware.Gamepad;
 
 public class StandardMvmnt {
+
+
     Hardware hardware;
-    double  SPEED = 0.5;
+    double SPEED = 0.67;
     double speed = SPEED;
 
-    public StandardMvmnt(Hardware hardware){
+    public StandardMvmnt(Hardware hardware) {
         this.hardware = hardware;
     }
 
-    public void move(Gamepad gamepad) {
-        double lX = gamepad.left_stick_x;
-        double lY = -gamepad.left_stick_y;
-        double rX = gamepad.right_stick_x;
-        boolean left_bumper = gamepad.left_bumper;
-        double left_trigger = gamepad.left_trigger;
+    public void move(double sinistro_y, double sinistro_x, double destro_x, double freno_btn, boolean acc_btn) {
+        double lX = sinistro_x;
+        double lY = -sinistro_y;
+        double rX = destro_x;
 
         //gestione velocità movimento
-        speedControl(left_bumper, left_trigger);
+        speedControl(acc_btn, freno_btn);
 
         // set joystick sinistro
         lX = Math.abs(lX) < .05 ? 0 : lX;
@@ -67,5 +66,6 @@ public class StandardMvmnt {
         double max = Math.max(1, Math.max(Math.abs(lf), Math.max(Math.abs(lb), Math.max(Math.abs(rf), Math.abs(rb)))));
         return new double[]{lf / max, lb / max, rf / max, rb / max};
     }
+
 
 }

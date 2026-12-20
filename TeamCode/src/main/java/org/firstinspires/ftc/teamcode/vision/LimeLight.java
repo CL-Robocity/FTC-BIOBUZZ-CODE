@@ -78,7 +78,18 @@ public class LimeLight {
     }
 
 
-    public boolean isAvailable() {
+    /// true se la Limelight esiste nella config e risponde
+    public boolean isConnected() {
+        return limelight != null && limelight.isConnected();
+    }
+
+    /// true se sta ricevendo risultati (anche senza bersaglio)
+    public boolean isRunning() {
+        return limelight != null && limelight.isRunning();
+    }
+
+    /// true se vede un bersaglio valido (il tuo vecchio isAvailable)
+    public boolean hasTarget() {
         return valid && !Double.isNaN(distance);
     }
 

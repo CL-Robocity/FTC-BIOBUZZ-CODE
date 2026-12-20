@@ -4,10 +4,10 @@ import org.firstinspires.ftc.teamcode.robot_hardware.Hardware;
 
 public class Flywheel {
     private final Hardware hardware;
-    private static final double kp = 0;
-    private static final double kd = 0;
-    private static final double ki = 0;
-    private static final double kf = 13.5;
+    public static final double kp = 0;
+    public static final double kd = 0;
+    public static final double ki = 0;
+    public static final double kf = 13.5;
 
     // private static final double FlywheelVelocity = 2700;
 
@@ -25,7 +25,12 @@ public class Flywheel {
         hardware.lfm.setVelocity(v);
     }
 
-    public void getVelocityRight(){ hardware.rfm.getVelocity(); }
-    public void getVelocityLeft(){ hardware.lfm.getVelocity(); }
+    public void getVelocityRight() {
+        hardware.rfm.getVelocity();
+    }
+
+    public void getVelocityLeft() {
+        hardware.lfm.getVelocity();
+    }
 
 }

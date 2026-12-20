@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.shoot;
+package org.firstinspires.ftc.teamcode.mechanism.outtake;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
