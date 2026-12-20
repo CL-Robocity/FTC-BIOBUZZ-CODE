@@ -32,10 +32,12 @@ public class Controller {
         return driver.left_bumper;
     }
 
+    // da fare mappatura per controlli intake
+
 
     private static final double DEADZONE = 0.05; // per lo stick drift
 
-    private static final double PRECISION_FACTOR = 2; // fattore di precisione della velocità perché la elevo al PRECISION_FACTOR
+    private static final double PRECISION_FACTOR = 3; // fattore di precisione della velocità perché la elevo al PRECISION_FACTOR
 
 
     private double shape(double v) { // annulla lo stick drift e eleva al cubo la velocità per maggiore precisione alle basse velocità

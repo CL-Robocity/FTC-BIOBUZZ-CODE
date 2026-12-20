@@ -73,6 +73,9 @@ public class LimeLight {
                 distance = computeDistance(ty);
             } else {
                 distance = Double.NaN;
+                tx = 0;
+                ty = 0;
+                ta = 0;
             }
         }
     }

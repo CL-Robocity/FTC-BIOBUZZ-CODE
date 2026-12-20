@@ -7,7 +7,7 @@ public class StandardMvmnt {
 
 
     Hardware hardware;
-    double SPEED = 0.67;
+    double SPEED = 0.7;
     double speed = SPEED;
 
     public StandardMvmnt(Hardware hardware) {
