@@ -32,6 +32,7 @@ public class AprilTagLogitech extends LinearOpMode {
 
 
             AprilTagClusterDetection target = robot.logitech.getScorableCluster(redAlliance); ///cerca il cluster
+
             if (target != null) {
                 telemetry.addData("Cluster", target.metadata.name);
             } else {

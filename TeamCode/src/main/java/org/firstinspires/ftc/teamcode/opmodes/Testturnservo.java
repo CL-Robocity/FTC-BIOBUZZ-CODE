@@ -43,6 +43,7 @@ public class Testturnservo extends LinearOpMode {
             tempo = System.currentTimeMillis();
 
             robot.align.turnservo(telemetry);
+
             robot.standardMvmnt.move(
                     controller.forward(),
                     controller.strafe(),

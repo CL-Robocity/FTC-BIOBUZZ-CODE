@@ -7,6 +7,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.mechanism.Intake;
 import org.firstinspires.ftc.teamcode.mechanism.outtake.Allignshoot;
+import org.firstinspires.ftc.teamcode.mechanism.outtake.Flywheel;
 import org.firstinspires.ftc.teamcode.movmts.StandardMvmnt;
 import org.firstinspires.ftc.teamcode.robot_hardware.Hardware;
 import org.firstinspires.ftc.teamcode.vision.LimeLight;
@@ -19,7 +20,7 @@ public class Robot {
     public Allignshoot align;
     public StandardMvmnt standardMvmnt;
     public Logitech logitech;
-    //public Flywheel flywheel;
+    public Flywheel flywheel;
     public Intake intake;
 
     @SuppressLint("NotConstructor")
@@ -29,7 +30,7 @@ public class Robot {
         limeLight = new LimeLight(hw);
         align = new Allignshoot(hardware);
         logitech = new Logitech(hw, telemetry);
-        //flywheel = new Flywheel(hardware);
+        flywheel = new Flywheel(hardware);
         standardMvmnt = new StandardMvmnt(hardware);
         intake = new Intake(hardware, limeLight);
     }

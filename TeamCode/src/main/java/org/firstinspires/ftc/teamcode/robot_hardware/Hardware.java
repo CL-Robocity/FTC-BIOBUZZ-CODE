@@ -3,7 +3,6 @@ package org.firstinspires.ftc.teamcode.robot_hardware;
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
@@ -99,19 +98,18 @@ public class Hardware {
 
 
         // flywheel
-        /*
-            rfm = hw.get(DcMotorEx.class, "rfm");
-            lfm = hw.get(DcMotorEx.class, "lfm");
+        rfm = hw.get(DcMotorEx.class, "rfm");
+        lfm = hw.get(DcMotorEx.class, "lfm");
 
-            lfm.setDirection(DcMotorEx.Direction.FORWARD);
-            rfm.setDirection(DcMotorEx.Direction.REVERSE);
+        lfm.setDirection(DcMotorEx.Direction.FORWARD);
+        rfm.setDirection(DcMotorEx.Direction.REVERSE);
 
-            lfm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-            rfm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        lfm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        rfm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-            lfm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-            rfm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-*/
+        lfm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        rfm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
 
         // intake
         intake = hw.get(DcMotor.class, "intake");
