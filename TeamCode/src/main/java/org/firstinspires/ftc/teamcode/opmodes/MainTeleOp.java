@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.opmodes;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.general.controller;
+import org.firstinspires.ftc.teamcode.general.Controller;
 import org.firstinspires.ftc.teamcode.general.Robot;
 import org.firstinspires.ftc.vision.apriltag.AprilTagClusterDetection;
 
@@ -23,7 +23,7 @@ public class MainTeleOp extends LinearOpMode {
     public void runOpMode() throws InterruptedException {
 
         Robot robot;
-        controller controller = new controller(gamepad1, gamepad2);
+        Controller controller = new Controller(gamepad1, gamepad2);
 
         alliance = Alliance.RED;
 
@@ -44,8 +44,8 @@ public class MainTeleOp extends LinearOpMode {
             return; // Termina l'op mode
         }
 
-        controller ctrl = new controller(gamepad1, gamepad2);
-        ctrl.setMapping(org.firstinspires.ftc.teamcode.general.controller.Mapping.STANDARD);//nel merge non ho capito perche ha sballato sta roba ma comunque va
+        Controller ctrl = new Controller(gamepad1, gamepad2);
+        ctrl.setMapping(Controller.Mapping.STANDARD);//nel merge non ho capito perche ha sballato sta roba ma comunque va
 
         waitForStart();
 
@@ -64,10 +64,10 @@ public class MainTeleOp extends LinearOpMode {
 
 
             /// Intake
-            robot.intake.intakeControl(true, false, true);
+            robot.intake.intakeControl(ctrl.intakeRun(), ctrl.intakeReverse(), ctrl.intakeAutoStop());
 
             /// Flywheel
-            robot.flywheel.flyControl(true, 2700);
+            robot.flywheel.flyControl(ctrl.flyRun(), 2700);
 
 
             /// Calcolo del tempo di loop
@@ -90,8 +90,8 @@ public class MainTeleOp extends LinearOpMode {
             /// Utilities
             telemetry.addData("Tempo loop", tempo);
             telemetry.addData("Loop più lungo: ", maxTempo);
+            telemetry.addData("Fly on", ctrl.flyRun());
             telemetry.update();
         }
-        robot.Stop();
     }
 }

@@ -10,7 +10,7 @@ public class Flywheel {
     public static double kp = 0;
     public static double ki = 0;
     public static double kd = 0;
-    public static double kf = 13.5;
+    public static double kf = 0;
     private double lastKp = Double.NaN, lastKi, lastKd, lastKf;
 
     // private static final double FlywheelVelocity = 2700;

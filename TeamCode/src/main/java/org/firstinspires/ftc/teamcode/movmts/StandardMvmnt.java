@@ -1,6 +1,6 @@
 package org.firstinspires.ftc.teamcode.movmts;
 
-import org.firstinspires.ftc.teamcode.general.controller;
+import org.firstinspires.ftc.teamcode.general.Controller;
 import org.firstinspires.ftc.teamcode.robot_hardware.Hardware;
 
 public class StandardMvmnt {
@@ -8,7 +8,7 @@ public class StandardMvmnt {
     double SPEED = 0.5;
     double speed = SPEED;
 
-    public void move(controller ctrl, Hardware robot) {
+    public void move(Controller ctrl, Hardware robot) {
         double lX = ctrl.strafe();
         double lY = -ctrl.forward();   // l'inversione resta qui, come nel tuo codice originale
         double rX = ctrl.turn();
