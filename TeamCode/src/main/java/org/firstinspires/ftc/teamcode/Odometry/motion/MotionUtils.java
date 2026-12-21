@@ -1,17 +1,17 @@
-
 package org.firstinspires.ftc.teamcode.Odometry.motion;
 
 import com.pedropathing.follower.Follower;
-import com.pedropathing.geometry.BezierCurve;
-import com.pedropathing.geometry.BezierLine;
-import com.pedropathing.geometry.Pose;
-import com.pedropathing.paths.PathBuilder;
-import com.pedropathing.paths.PathChain;
+import com.pedropathing.math.Pose;
+import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.Odometry.ActionHandler;
 import org.firstinspires.ftc.teamcode.Odometry.AutonomaConfig;
+import org.firstinspires.ftc.teamcode.Odometry.Constants;
+
+import static com.pedropathing.api.Paths.curve;
+import static com.pedropathing.api.Paths.line;
 
 public class MotionUtils {
 
@@ -50,16 +50,12 @@ public class MotionUtils {
                 if (!op.opModeIsActive() || parkRequested()) return;
 
                 // 2. Costruzione ed esecuzione del percorso
-                MotionConfig cfg = new MotionConfig(seg.speed);
+                Path path = buildPath(prevX, prevY, seg);
 
-                PathChain path = buildPath(
-                        follower,
-                        prevX,
-                        prevY,
-                        seg
-                );
+                // Del blocco "speed" del JSON si usa solo v_max, come tetto
+                if (seg.speed != null) path = limitSpeed(path, seg.speed.v_max);
 
-                followBlocking(op, follower, path, cfg, seg, actions);
+                followBlocking(op, follower, path, seg, actions);
 
                 break;
             }
@@ -94,7 +90,7 @@ public class MotionUtils {
         double targetRad = Math.toRadians(targetDeg);
         double toleranceRad = Math.toRadians(ALIGN_TOL_DEG);
 
-        double currentRad = follower.getPose().getHeading();
+        double currentRad = follower.pose().heading();
 
         double error = normalizeAngle(targetRad - currentRad);
 
@@ -162,92 +158,58 @@ public class MotionUtils {
     // BUILD PATH
     // ══════════════════════════════════════════════════════════════════
 
-    public static PathChain buildPath(Follower follower,
-                                      double fromX,
-                                      double fromY,
-                                      AutonomaConfig.Segment seg) {
+    public static Path buildPath(double fromX,
+                                 double fromY,
+                                 AutonomaConfig.Segment seg) {
 
         Pose from = new Pose(fromX, fromY);
-        Pose to = new Pose(seg.to.x, seg.to.y);
+        Pose to   = new Pose(seg.to.x, seg.to.y);
 
-        double headingStartRad =
-                Math.toRadians(seg.robot_heading.start);
-
-        double headingEndRad =
-                Math.toRadians(seg.robot_heading.end);
-
-        boolean sameHeading =
-                Math.abs(normalizeAngle(
-                        headingEndRad - headingStartRad
-                )) < Math.toRadians(1.0);
-
+        Path path;
 
         switch (seg.type) {
 
-            case "line": {
-
-                PathBuilder builder = follower.pathBuilder()
-                        .addPath(new BezierLine(from, to));
-
-                if (sameHeading) {
-                    builder.setConstantHeadingInterpolation(
-                            headingStartRad
-                    );
-                } else {
-                    builder.setLinearHeadingInterpolation(
-                            headingStartRad,
-                            headingEndRad
-                    );
-                }
-
-                return builder.build();
-            }
-
+            case "line":
+                path = line(from, to);
+                break;
 
             case "curve": {
-
                 if (seg.controls == null || seg.controls.isEmpty()) {
                     throw new RuntimeException(
-                            "Segmento " + seg.id +
-                                    ": curve senza control points"
-                    );
+                            "Segmento " + seg.id + ": curve senza control points");
                 }
 
                 // Come l'HUD: cubica con 2 punti di controllo.
                 // Con un solo control point viene usato due volte;
                 // con 2 o più si usano il primo e l'ultimo.
-
                 AutonomaConfig.Point cA = seg.controls.get(0);
+                AutonomaConfig.Point cB = seg.controls.get(seg.controls.size() - 1);
 
-                AutonomaConfig.Point cB =
-                        seg.controls.get(seg.controls.size() - 1);
-
-                Pose c1 = new Pose(cA.x, cA.y);
-                Pose c2 = new Pose(cB.x, cB.y);
-
-                PathBuilder builder = follower.pathBuilder()
-                        .addPath(new BezierCurve(from, c1, c2, to));
-
-                if (sameHeading) {
-                    builder.setConstantHeadingInterpolation(
-                            headingStartRad
-                    );
-                } else {
-                    builder.setLinearHeadingInterpolation(
-                            headingStartRad,
-                            headingEndRad
-                    );
-                }
-
-                return builder.build();
+                path = curve(from, new Pose(cA.x, cA.y), new Pose(cB.x, cB.y), to);
+                break;
             }
 
-
             default:
-                throw new RuntimeException(
-                        "Tipo segmento sconosciuto: " + seg.type
-                );
+                throw new RuntimeException("Tipo segmento sconosciuto: " + seg.type);
         }
+
+        double start = Math.toRadians(seg.robot_heading.start);
+        double end   = Math.toRadians(seg.robot_heading.end);
+
+        return Math.abs(normalizeAngle(end - start)) < Math.toRadians(1.0)
+                ? path.constant(start)
+                : path.linear(start, end);
+    }
+
+    /**
+     * Tetto di velocita' valido solo per questo percorso: Pedro lo applica quando
+     * lo inizia e lo toglie quando finisce. v_max e' in cm/s, Pedro usa pollici/s.
+     * v_max <= 0 significa nessun limite.
+     */
+    private static Path limitSpeed(Path path, double vMaxCm) {
+        if (vMaxCm <= 0) return path;
+        return path.with(
+                Constants.foresightConfig.maxVelocityConstraint.at(vMaxCm / 2.54));
     }
 
 
@@ -257,66 +219,38 @@ public class MotionUtils {
 
     public static void followBlocking(LinearOpMode op,
                                       Follower follower,
-                                      PathChain path,
-                                      MotionConfig cfg,
+                                      Path path,
                                       AutonomaConfig.Segment seg,
                                       ActionHandler actions) {
 
-        final boolean isCurve = "curve".equals(seg.type);
-
-        follower.followPath(path, true);
+        follower.follow(path);
 
         ElapsedTime timer = new ElapsedTime();
 
         while (op.opModeIsActive()
-                && follower.isBusy()
-                && !follower.atParametricEnd()
+                && follower.following()      // a fine percorso passa da solo in "hold"
                 && !parkRequested()
                 && timer.seconds() < FOLLOW_TIMEOUT_S) {
 
-            double t = follower.getCurrentTValue();
+            follower.update();
 
-            // Posizione lungo il segmento come frazione
-            // di lunghezza d'arco (quella dell'HUD).
-            double progress = isCurve
-                    ? follower.getPathCompletion()
-                    : t;
+            if (!follower.following()) break;
 
-            double power;
-
-            if (isCurve) {
-
-                // Curve: niente brake_point / decel.
-                // La frenata la gestisce Pedro.
-
-                power = Math.min(
-                        1.0,
-                        cfg.vMax / MotionConfig.V_PHYSICAL_MAX
-                );
-
-            } else {
-
-                power = MotionProfile.compute(t, cfg);
-            }
-
-            follower.setMaxPower(power);
+            // frazione di lunghezza d'arco, quella usata dall'HUD
+            double progress = follower.completion();
 
             actions.updateAtPosition(seg.id + progress);
 
-            follower.update();
-
-            op.telemetry.addData("t", "%.3f", t);
             op.telemetry.addData("progress", "%.3f", progress);
-            op.telemetry.addData("power", "%.2f", power);
-            op.telemetry.addData("pose", follower.getPose());
-
+            op.telemetry.addData("pose", "x %.1f  y %.1f  h %.1f",
+                    follower.pose().x(),
+                    follower.pose().y(),
+                    Math.toDegrees(follower.pose().heading()));
             op.telemetry.update();
         }
 
-        follower.setMaxPower(1.0);
-
         if (!op.opModeIsActive() || parkRequested()) {
-            follower.breakFollowing();
+            follower.stop();
             return;
         }
 
@@ -357,7 +291,7 @@ public class MotionUtils {
 
     /**
      * Lascia tutto e va in linea retta al punto di parcheggio,
-     * a potenza costante park.v.
+     * con velocita' massima park.v.
      *
      * Nota: il JSON non contiene le zone vietate,
      * quindi qui non c'è l'aggiramento che l'HUD mostra
@@ -369,45 +303,23 @@ public class MotionUtils {
                               AutonomaConfig.Park park) {
 
         actions.stopAll();
+        follower.stop();
 
-        follower.breakFollowing();
+        Pose cur = follower.pose();
 
-        Pose cur = follower.getPose();
+        Path path = line(cur, new Pose(park.x, park.y))
+                .linear(cur.heading(), Math.toRadians(park.heading));
 
-        PathChain path = follower.pathBuilder()
-                .addPath(new BezierLine(
-                        new Pose(cur.getX(), cur.getY()),
-                        new Pose(park.x, park.y)
-                ))
-                .setLinearHeadingInterpolation(
-                        cur.getHeading(),
-                        Math.toRadians(park.heading)
-                )
-                .build();
-
-        double power = Math.max(
-                0.0,
-                Math.min(
-                        1.0,
-                        park.v / MotionConfig.V_PHYSICAL_MAX
-                )
-        );
-
-        follower.setMaxPower(power);
-
-        follower.followPath(path, true);
+        follower.follow(limitSpeed(path, park.v));
 
         ElapsedTime timer = new ElapsedTime();
 
         while (op.opModeIsActive()
-                && follower.isBusy()
-                && !follower.atParametricEnd()
+                && follower.following()
                 && timer.seconds() < FOLLOW_TIMEOUT_S) {
 
             follower.update();
         }
-
-        follower.setMaxPower(1.0);
     }
 
 
@@ -430,12 +342,12 @@ public class MotionUtils {
 
         double toleranceRad = Math.toRadians(toleranceDeg);
 
-        Pose current = follower.getPose();
+        Pose current = follower.pose();
 
         // Mantiene la posizione X/Y e modifica solamente l'heading.
-        follower.holdPoint(new Pose(
-                current.getX(),
-                current.getY(),
+        follower.hold(new Pose(
+                current.x(),
+                current.y(),
                 targetRad
         ));
 
@@ -450,14 +362,14 @@ public class MotionUtils {
             follower.update();
 
             double error = normalizeAngle(
-                    targetRad - follower.getPose().getHeading()
+                    targetRad - follower.pose().heading()
             );
 
             op.telemetry.addData("ALIGN target", "%.2f", targetDeg);
             op.telemetry.addData(
                     "ALIGN current",
                     "%.2f",
-                    Math.toDegrees(follower.getPose().getHeading())
+                    Math.toDegrees(follower.pose().heading())
             );
             op.telemetry.addData(
                     "ALIGN error",
@@ -473,7 +385,7 @@ public class MotionUtils {
             }
         }
 
-        follower.breakFollowing();
+        follower.stop();
 
         return aligned;
     }

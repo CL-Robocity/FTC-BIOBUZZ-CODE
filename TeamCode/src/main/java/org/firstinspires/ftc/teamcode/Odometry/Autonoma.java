@@ -1,7 +1,7 @@
 package org.firstinspires.ftc.teamcode.Odometry;
 
 import com.pedropathing.follower.Follower;
-import com.pedropathing.geometry.Pose;
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
@@ -28,7 +28,7 @@ public class Autonoma extends LinearOpMode {
         config.convertToInches();   // il JSON e' in cm, Pedro usa i pollici
 
         follower = Constants.createFollower(hardwareMap);
-        follower.setStartingPose(new Pose(
+        follower.setPose(new Pose(
                 config.start.x,
                 config.start.y,
                 Math.toRadians(config.start.heading)
@@ -56,7 +56,7 @@ public class Autonoma extends LinearOpMode {
 
                 // Allineamento prima del segmento se necessario
                 double expectedStart = seg.robot_heading.start;
-                double currentDeg    = Math.toDegrees(follower.getPose().getHeading());
+                double currentDeg    = Math.toDegrees(follower.pose().heading());
                 if (Math.abs(normalizeAngleDeg(expectedStart - currentDeg)) > ALIGN_TOLERANCE_DEG) {
                     MotionUtils.alignHeading(this, follower, expectedStart, ALIGN_TOLERANCE_DEG);
                     if (!opModeIsActive()) break;
@@ -80,7 +80,7 @@ public class Autonoma extends LinearOpMode {
             }
         } finally {
             // Fermo sempre il follower, anche con STOP o eccezione
-            follower.breakFollowing();
+            follower.stop();   // ripristina anche il limite di velocita'
         }
     }
 
