@@ -24,6 +24,7 @@ public class Allignshoot {
     private double turretAngle = 0;
 
 
+
     public void updatePose() {
         Pose2D p = hardware.pinpoint.getPosition();
         x = p.getX(DistanceUnit.MM);

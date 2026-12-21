@@ -1,13 +1,9 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
-import static org.firstinspires.ftc.teamcode.mechanism.outtake.Allignshoot.SERVO_CENTER;
-
-import com.acmerobotics.dashboard.FtcDashboard;
-import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.general.Controller;
+import org.firstinspires.ftc.teamcode.general.controller;
 import org.firstinspires.ftc.teamcode.general.Robot;
 import org.firstinspires.ftc.vision.apriltag.AprilTagClusterDetection;
 
@@ -27,17 +23,15 @@ public class MainTeleOp extends LinearOpMode {
     public void runOpMode() throws InterruptedException {
 
         Robot robot;
-        Controller controller = new Controller(gamepad1, gamepad2);
+        controller controller = new controller(gamepad1, gamepad2);
 
         alliance = Alliance.RED;
 
         try {
 
-            telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
             robot = new Robot(hardwareMap, telemetry);
 
             robot.limeLight.pipeLineSwitch(alliance == Alliance.RED ? 1 : 2);
-            robot.hardware.turretservo.setPosition(SERVO_CENTER);
 
             telemetry.addLine("La vespa è in moto e pronta a partire!");
             telemetry.update();
@@ -45,10 +39,13 @@ public class MainTeleOp extends LinearOpMode {
         } catch (Exception a) {
             telemetry.addData("Errore durante l'inizializzazione: ", a.getMessage());
             telemetry.update();
+
             waitForStart();
             return; // Termina l'op mode
         }
 
+        controller ctrl = new controller(gamepad1, gamepad2);
+        ctrl.setMapping(org.firstinspires.ftc.teamcode.general.controller.Mapping.STANDARD);//nel merge non ho capito perche ha sballato sta roba ma comunque va
 
         waitForStart();
 
@@ -57,20 +54,14 @@ public class MainTeleOp extends LinearOpMode {
         while (opModeIsActive()) {
 
             robot.Update();
+            ctrl.update();
             long start = System.nanoTime();
-            
+
             /// Logitech
             AprilTagClusterDetection target = robot.logitech.getScorableCluster(alliance == Alliance.RED);
 
+            robot.standardMvmnt.move(ctrl, robot.hardware);
 
-            /// Movimento
-            robot.standardMvmnt.move(
-                    controller.forward(),
-                    controller.strafe(),
-                    controller.turn(),
-                    controller.breek(),
-                    controller.accel()
-            );
 
             /// Intake
             robot.intake.intakeControl(true, false, true);

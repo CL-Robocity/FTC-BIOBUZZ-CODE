@@ -7,6 +7,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.general.Controller;
 import org.firstinspires.ftc.teamcode.general.Robot;
+import org.firstinspires.ftc.teamcode.general.controller;
 
 @TeleOp(name = "Testturnservo")
 public class Testturnservo extends LinearOpMode {
@@ -34,23 +35,21 @@ public class Testturnservo extends LinearOpMode {
 
         robot.hardware.turretservo.setPosition(SERVO_CENTER);
 
+        controller ctrl = new controller(gamepad1, gamepad2);
+        ctrl.setMapping(controller.Mapping.SINGLEDRIVER);
+
         waitForStart();
 
 
         while (opModeIsActive()) {
             robot.Update();
+            ctrl.update();
 
             tempo = System.currentTimeMillis();
 
             robot.align.turnservo(telemetry);
-
-            robot.standardMvmnt.move(
-                    controller.forward(),
-                    controller.strafe(),
-                    controller.turn(),
-                    controller.breek(),
-                    controller.accel());
-
+            robot.standardMvmnt.move(ctrl, robot.hardware);
+            telemetry.update();
 
             if (System.currentTimeMillis() - tempo > maxtime) {
                 maxtime = (long) (System.currentTimeMillis() - tempo);
