@@ -104,7 +104,12 @@ public class AutonomaConfig {
     }
 
     /**
-     * Pedro Pathing lavora in pollici: converte le coordinate del JSON da cm.
+     * Il JSON arriva dall'HUD in cm con l'origine (0,0) al CENTRO del campo.
+     * Qui si convertono solo le unita' (cm -> pollici, Pedro lavora in pollici): le coordinate
+     * restano con l'origine al centro, senza offset. Pedro non ha limiti di campo: lavora
+     * relativo alla posa iniziale di setStartingPose(), quindi l'origine e' indifferente.
+     * (Se usi un visualizzatore come Panels, il campo comparira' centrato sull'origine.)
+     *
      * Gli heading (gradi), le velocita' (cm/s, confrontate con V_PHYSICAL_MAX) e i
      * tempi non vengono toccati.
      */

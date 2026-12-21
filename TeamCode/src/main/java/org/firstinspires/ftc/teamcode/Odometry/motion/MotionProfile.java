@@ -11,17 +11,10 @@ public class MotionProfile {
      * t >= brakePoint -> decelerazione: scende con pendenza decel, non sotto vMin.
      */
     public static double compute(double t, MotionConfig cfg) {
-        double v;
+        double v =Math.min(cfg.vMax, Math.max(cfg.vStart + cfg.accel * t, cfg.vMin) );
 
-        if (t < cfg.brakePoint) {
-            // rampa su una frazione del percorso, non su tutto t
-            double rampEnd = 0.2;                       // sale a vMax nel primo 20%
-            double k = Math.min(t / rampEnd, 1.0);
-            v = cfg.vMin + (cfg.vMax - cfg.vMin) * k;
-        } else {
-            double span  = Math.max(1.0 - cfg.brakePoint, 1e-6);
-            double tNorm = (t - cfg.brakePoint) / span;
-            v = cfg.vMax - (cfg.vMax - cfg.vMin) * tNorm; // scende fino a vMin
+        if (t > cfg.brakePoint) {
+            v = Math.max(cfg.vMin, cfg.vMax - cfg.decel * (t - cfg.brakePoint));
         }
 
         double power = v / MotionConfig.V_PHYSICAL_MAX;

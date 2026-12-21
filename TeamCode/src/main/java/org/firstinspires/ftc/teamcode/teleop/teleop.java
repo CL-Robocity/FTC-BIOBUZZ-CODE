@@ -8,7 +8,6 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.teamcode.Movmts.StandardMvmnt;
 import org.firstinspires.ftc.teamcode.Movmts.PositionHold;
 import org.firstinspires.ftc.teamcode.RobotHardware.RobotHardware;
-import org.firstinspires.ftc.teamcode.RobotHardware.RobotVisionPortal;
 import org.firstinspires.ftc.vision.apriltag.AprilTagDetection;
 @TeleOp(name = "TeleOp TEST", group = "Test")
 public class teleop extends LinearOpMode {
@@ -26,8 +25,6 @@ public class teleop extends LinearOpMode {
         RobotHardware robot = new RobotHardware();
         robot.init(hardwareMap, telemetry);
 
-        RobotVisionPortal vision = new RobotVisionPortal();
-        vision.init(hardwareMap, DEBUG_VISION);
 
         StandardMvmnt movement = new StandardMvmnt(robot, gamepad1);
 
@@ -44,7 +41,7 @@ public class teleop extends LinearOpMode {
 
         waitForStart();
 
-        try {
+
             while (opModeIsActive()) {
 
                 // ── comandi di test ───────────────────────────────────
@@ -53,23 +50,30 @@ public class teleop extends LinearOpMode {
                     movement.setHoldEnabled(holdEnabled);
                 }
                 if (gamepad1.a && !prevA) PositionHold.FORWARD_SIGN = -PositionHold.FORWARD_SIGN;
-                if (gamepad1.b && !prevB) PositionHold.STRAFE_SIGN  = -PositionHold.STRAFE_SIGN;
-                if (gamepad1.x && !prevX) PositionHold.TURN_SIGN    = -PositionHold.TURN_SIGN;
+                if (gamepad1.b && !prevB) PositionHold.STRAFE_SIGN = -PositionHold.STRAFE_SIGN;
+                if (gamepad1.x && !prevX) PositionHold.TURN_SIGN = -PositionHold.TURN_SIGN;
 
                 if (gamepad1.right_bumper && !prevRB) {
                     PositionHold.HOLD_MAX_POWER =
                             PositionHold.HOLD_MAX_POWER < POWER_HIGH ? POWER_HIGH : POWER_LOW;
                 }
 
-                if (gamepad1.dpad_up   && !prevUp)    PositionHold.KP_POS += 0.005;
-                if (gamepad1.dpad_down && !prevDown)  PositionHold.KP_POS = Math.max(0, PositionHold.KP_POS - 0.005);
+                if (gamepad1.dpad_up && !prevUp) PositionHold.KP_POS += 0.005;
+                if (gamepad1.dpad_down && !prevDown)
+                    PositionHold.KP_POS = Math.max(0, PositionHold.KP_POS - 0.005);
                 if (gamepad1.dpad_right && !prevRight) PositionHold.KD_POS += 0.001;
-                if (gamepad1.dpad_left  && !prevLeft)  PositionHold.KD_POS = Math.max(0, PositionHold.KD_POS - 0.001);
+                if (gamepad1.dpad_left && !prevLeft)
+                    PositionHold.KD_POS = Math.max(0, PositionHold.KD_POS - 0.001);
 
-                prevY = gamepad1.y;   prevA = gamepad1.a;   prevB = gamepad1.b;   prevX = gamepad1.x;
+                prevY = gamepad1.y;
+                prevA = gamepad1.a;
+                prevB = gamepad1.b;
+                prevX = gamepad1.x;
                 prevRB = gamepad1.right_bumper;
-                prevUp = gamepad1.dpad_up;     prevDown = gamepad1.dpad_down;
-                prevLeft = gamepad1.dpad_left; prevRight = gamepad1.dpad_right;
+                prevUp = gamepad1.dpad_up;
+                prevDown = gamepad1.dpad_down;
+                prevLeft = gamepad1.dpad_left;
+                prevRight = gamepad1.dpad_right;
 
                 // ── movimento + blocco posizione ──────────────────────
                 movement.move();
@@ -92,13 +96,6 @@ public class teleop extends LinearOpMode {
                 telemetry.addData("Segni avanti/lato/rot", "%.0f / %.0f / %.0f",
                         PositionHold.FORWARD_SIGN, PositionHold.STRAFE_SIGN, PositionHold.TURN_SIGN);
 
-                // ── telemetria AprilTag ───────────────────────────────
-                telemetry.addLine("=== APRILTAG ===");
-                telemetry.addData("Camera", vision.isStreaming() ? "OK" : "in avvio...");
-
-                AprilTagDetection target  = vision.getTag(TARGET_TAG);
-                AprilTagDetection closest = vision.getClosestTag();
-
                 /*if (target != null) {
                     telemetry.addLine("Tag " + TARGET_TAG + " visibile");
                     telemetry.addData("x (cm)",   "%.1f", target.ftcPose.x);
@@ -116,8 +113,5 @@ public class teleop extends LinearOpMode {
 
                 telemetry.update();
             }
-        } finally {
-            vision.close();
-        }
     }
 }

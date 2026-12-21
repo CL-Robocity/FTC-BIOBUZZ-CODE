@@ -86,7 +86,7 @@ public class StandardMvmnt {
     //--------------------------------------------
     private double[] MotorOut(double lX, double lY, double rX) {
         double rot = rX;
-        double y = lY, x = lX;
+        double y = -lY, x = lX;
         double lf = y + x + rot;
         double lb = y - x + rot;
         double rf = y - x - rot;

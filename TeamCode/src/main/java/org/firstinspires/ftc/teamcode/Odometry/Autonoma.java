@@ -16,7 +16,7 @@ public class Autonoma extends LinearOpMode {
     private AutonomaConfig config;
     private ActionHandler  actions;
 
-    private static final double ALIGN_TOLERANCE_DEG = 2.0;
+    private static final double ALIGN_TOLERANCE_DEG = 3.0;
 
     @Override
     public void runOpMode() throws InterruptedException {

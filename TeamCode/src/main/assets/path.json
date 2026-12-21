@@ -1,23 +1,21 @@
 {
   "units":"cm",
   "match_duration":30,
-  "start":{"x":182.88,"y":182.88,"heading":90.00},
+  "start":{"x":121.20,"y":-2.67,"heading":90.00},
   "segments":[
     {
       "id":0,
-      "type":"line",
-      "to":{"x":183.74,"y":304.98},
+      "type":"curve",
+      "to":{"x":-1.56,"y":129.35},
+      "controls":[{"x":101.48,"y":130.96}],
       "robot_heading":{
         "start":90.00,
-        "end":90.00
+        "end":270.00
       },
       "speed":{
         "v_start":0.00,
         "v_max":80.00,
-        "v_min":25.00,
-        "accel":120.00,
-        "decel":200.00,
-        "brake_point":0.7500
+        "accel":120.00
       },
       "action":"move",
       "align":null
@@ -25,8 +23,25 @@
     {
       "id":1,
       "type":"curve",
-      "to":{"x":59.77,"y":300.56},
-      "controls":[{"x":114.91,"y":270.77}],
+      "to":{"x":-123.92,"y":2.97},
+      "controls":[{"x":-122.31,"y":134.18}],
+      "robot_heading":{
+        "start":180.00,
+        "end":90.00
+      },
+      "speed":{
+        "v_start":0.00,
+        "v_max":80.00,
+        "accel":120.00
+      },
+      "action":"move",
+      "align":null
+    },
+    {
+      "id":2,
+      "type":"curve",
+      "to":{"x":0.05,"y":-121.80},
+      "controls":[{"x":-117.48,"y":-100.07}],
       "robot_heading":{
         "start":90.00,
         "end":90.00
@@ -40,9 +55,10 @@
       "align":null
     },
     {
-      "id":2,
-      "type":"line",
-      "to":{"x":64.20,"y":60.67},
+      "id":3,
+      "type":"curve",
+      "to":{"x":132.07,"y":-3.07},
+      "controls":[{"x":122.81,"y":-115.36}],
       "robot_heading":{
         "start":90.00,
         "end":90.00
@@ -50,24 +66,133 @@
       "speed":{
         "v_start":0.00,
         "v_max":80.00,
-        "v_min":25.00,
-        "accel":120.00,
-        "decel":200.00,
-        "brake_point":0.7500
+        "accel":120.00
+      },
+      "action":"move",
+      "align":null
+    },
+    {
+      "id":4,
+      "type":"curve",
+      "to":{"x":-5.18,"y":143.03},
+      "controls":[{"x":86.18,"y":116.87}],
+      "robot_heading":{
+        "start":90.00,
+        "end":90.00
+      },
+      "speed":{
+        "v_start":0.00,
+        "v_max":80.00,
+        "accel":120.00
+      },
+      "action":"move",
+      "align":null
+    },
+    {
+      "id":5,
+      "type":"curve",
+      "to":{"x":-137.60,"y":-0.65},
+      "controls":[{"x":-80.04,"y":100.77}],
+      "robot_heading":{
+        "start":90.00,
+        "end":90.00
+      },
+      "speed":{
+        "v_start":0.00,
+        "v_max":80.00,
+        "accel":120.00
+      },
+      "action":"move",
+      "align":null
+    },
+    {
+      "id":6,
+      "type":"curve",
+      "to":{"x":-1.56,"y":-134.68},
+      "controls":[{"x":-107.01,"y":-79.94}],
+      "robot_heading":{
+        "start":90.00,
+        "end":90.00
+      },
+      "speed":{
+        "v_start":0.00,
+        "v_max":80.00,
+        "accel":120.00
+      },
+      "action":"move",
+      "align":null
+    },
+    {
+      "id":7,
+      "type":"curve",
+      "to":{"x":143.34,"y":-0.65},
+      "controls":[{"x":118.78,"y":-87.99}],
+      "robot_heading":{
+        "start":90.00,
+        "end":90.00
+      },
+      "speed":{
+        "v_start":0.00,
+        "v_max":80.00,
+        "accel":120.00
+      },
+      "action":"move",
+      "align":null
+    },
+    {
+      "id":8,
+      "type":"curve",
+      "to":{"x":0.45,"y":116.87},
+      "controls":[{"x":97.05,"y":95.14}],
+      "robot_heading":{
+        "start":90.00,
+        "end":90.00
+      },
+      "speed":{
+        "v_start":0.00,
+        "v_max":80.00,
+        "accel":120.00
+      },
+      "action":"move",
+      "align":null
+    },
+    {
+      "id":9,
+      "type":"curve",
+      "to":{"x":-109.02,"y":1.76},
+      "controls":[{"x":-98.56,"y":118.88}],
+      "robot_heading":{
+        "start":90.00,
+        "end":90.00
+      },
+      "speed":{
+        "v_start":0.00,
+        "v_max":80.00,
+        "accel":120.00
+      },
+      "action":"move",
+      "align":null
+    },
+    {
+      "id":10,
+      "type":"curve",
+      "to":{"x":1.26,"y":-111.74},
+      "controls":[{"x":-95.34,"y":-88.80}],
+      "robot_heading":{
+        "start":90.00,
+        "end":90.00
+      },
+      "speed":{
+        "v_start":0.00,
+        "v_max":80.00,
+        "accel":120.00
       },
       "action":"move",
       "align":null
     }
   ],
   "mechanisms":[
-    {"type":"intake","from":{"segment":0,"t":0.5417},"to":{"segment":0,"t":0.9500}},
-    {"type":"point","mechanism":"shoot","after_segment":0,"delay":0.00,"time":5.10},
-    {"type":"point","mechanism":"intake","after_segment":0,"delay":1.00,"time":2.00},
-    {"type":"shoot","from":{"segment":1,"t":0.0818},"to":{"segment":1,"t":0.3686}},
-    {"type":"flywheel","from":{"segment":1,"t":0.5054},"to":{"segment":1,"t":0.7316}},
-    {"type":"point","mechanism":"intake","after_segment":1,"delay":0.00,"time":1.00},
-    {"type":"flywheel","from":{"segment":2,"t":0.1833},"to":{"segment":2,"t":0.3583}},
-    {"type":"point","mechanism":"flywheel","after_segment":2,"delay":0.00,"time":1.00}
+
   ],
-  "park":null
+  "park":{"x":115.97,"y":-118.99,"heading":90.00,"trigger_time":4.00,"v":100.00}
 }

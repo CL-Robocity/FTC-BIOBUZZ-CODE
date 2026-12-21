@@ -15,7 +15,7 @@ public class MotionConfig {
      * Velocità fisica massima del robot in cm/s.
      * Modifica questo valore una volta misurato sul campo.
      */
-    public static final double V_PHYSICAL_MAX = 80.0;
+    public static final double V_PHYSICAL_MAX = 140.0;
 
     public MotionConfig(AutonomaConfig.SpeedConfig s) {
         this.vStart     = s.v_start;
