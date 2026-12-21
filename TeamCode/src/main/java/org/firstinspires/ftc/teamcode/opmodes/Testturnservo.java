@@ -5,7 +5,7 @@ import static org.firstinspires.ftc.teamcode.mechanism.outtake.Allignshoot.SERVO
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.general.Controller;
+import org.firstinspires.ftc.teamcode.general.controller;
 import org.firstinspires.ftc.teamcode.general.Robot;
 import org.firstinspires.ftc.teamcode.general.controller;
 
@@ -13,7 +13,7 @@ import org.firstinspires.ftc.teamcode.general.controller;
 public class Testturnservo extends LinearOpMode {
 
     Robot robot;
-    Controller controller = new Controller(gamepad1, gamepad2);
+    controller controller = new controller(gamepad1, gamepad2);
     private long tempo;
     private long maxtime;
 
@@ -36,7 +36,7 @@ public class Testturnservo extends LinearOpMode {
         robot.hardware.turretservo.setPosition(SERVO_CENTER);
 
         controller ctrl = new controller(gamepad1, gamepad2);
-        ctrl.setMapping(controller.Mapping.SINGLEDRIVER);
+        ctrl.setMapping(org.firstinspires.ftc.teamcode.general.controller.Mapping.STANDARD);
 
         waitForStart();
 
