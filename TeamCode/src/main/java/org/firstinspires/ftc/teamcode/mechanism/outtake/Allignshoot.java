@@ -16,12 +16,12 @@ public class Allignshoot {
     // dimensioni campo in mm (366 cm x 366 cm)
     public static final double FIELD_DIMENSION_X = 3660;
     public static final double FIELD_DIMENSION_Y = 3660;
-    public static double SERVO_RANGE_DEG = 300;   // adatta al tuo servo
+    private static double SERVO_RANGE_DEG = 300;   // adatta al tuo servo
     public static double SERVO_CENTER = 0.5;      // posizione con torretta dritta
     public static double GEAR_RATIO = 0.625; // test, da aggiustare con i cosi rev da provare a montare venerdì in quesot caso 1:2
     private double x, y, h;// per immagazzinare i dati da pose 2d updatepose
-    private static final double TURRET_LIMIT_DEG = 230;
-    private double turretAngle = 0;
+    public static double TURRET_LIMIT_DEG = 230;
+    public static double turretAngle = 0;
 
 
 

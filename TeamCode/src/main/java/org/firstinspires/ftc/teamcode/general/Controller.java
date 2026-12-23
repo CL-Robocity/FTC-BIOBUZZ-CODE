@@ -86,6 +86,7 @@ public class Controller {
                 flyOn = false;   // niente meccanismi
                 break;
         }
+
         if (flyBtn && !lastFlyBtn) flyOn = !flyOn;
         lastFlyBtn = flyBtn;
         if (intakeReverse) intakeOn = false;
