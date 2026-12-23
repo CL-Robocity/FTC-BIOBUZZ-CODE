@@ -13,6 +13,17 @@ import org.firstinspires.ftc.vision.apriltag.AprilTagClusterDetection;
 
 @TeleOp(name = "TeleOp - FTC", group = "OpModes")
 public class MainTeleOp extends LinearOpMode {
+    private double maxTempo;
+
+    private enum Alliance
+    {
+        RED,
+        BLUE
+    }
+
+    private Alliance alliance = Alliance.RED;
+
+
     @Override
     public void runOpMode() throws InterruptedException {
 
@@ -55,14 +66,6 @@ public class MainTeleOp extends LinearOpMode {
             ctrl.update();
 
             robot.standardMvmnt.move(ctrl, robot.hardware);
-
-            robot.standardMvmnt.move(
-                    controller.forward(),
-                    controller.strafe(),
-                    controller.turn(),
-                    controller.breek(),
-                    controller.accel()
-            );
 
             robot.limeLight.pipeLineSwitch(1);
             /// Intake

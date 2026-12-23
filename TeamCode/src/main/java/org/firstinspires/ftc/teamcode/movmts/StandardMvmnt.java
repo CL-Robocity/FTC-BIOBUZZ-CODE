@@ -18,7 +18,7 @@ public class StandardMvmnt {
         double rX = ctrl.turn();
 
         // gestione velocità movimento
-        speedControl(ctrl.accel(), ctrl.brake());
+        speedControl(ctrl.accel(), ctrl.breek());
 
         // la deadzone è già applicata da controller.shape()
 

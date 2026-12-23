@@ -42,7 +42,6 @@ public class provamappe extends LinearOpMode {
             telemetry.addData("Colore palla riconosciuto", (robot.limeLight.currentPipeLine == 1) ? "rosso"
                     : (robot.limeLight.currentPipeLine == 2) ? "Blu"
                     : "Giallo");
-            telemetry.addData("Limelight", (robot.limeLight.isAvailable()) ? "attiva" : "non collegata");
             telemetry.update();
         }
 

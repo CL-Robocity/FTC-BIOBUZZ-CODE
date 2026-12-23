@@ -31,7 +31,7 @@ public class Robot {
         align = new Allignshoot(hardware);
         logitech = new Logitech(hw, telemetry);
         flywheel = new Flywheel(hardware);
-        standardMvmnt = new StandardMvmnt(hardware);
+        standardMvmnt = new StandardMvmnt();
         intake = new Intake(hardware, limeLight);
     }
 
