@@ -20,6 +20,7 @@ public class Hardware {
     public DcMotor rfD; // destro avanti
     public DcMotor rbD; // destro dietro
     public DcMotorEx rfm, lfm; // motore destro e sinisyto flywheel
+    public DcMotor intake;
     public GoBildaPinpointDriver pinpoint;
     public Servo turretservo; //servomotore per torretta di prova
 
@@ -97,20 +98,27 @@ public class Hardware {
 
 
         // flywheel
-        /*
-            rfm = hw.get(DcMotorEx.class, "rfm");
-            lfm = hw.get(DcMotorEx.class, "lfm");
+        rfm = hw.get(DcMotorEx.class, "rfm");
+        lfm = hw.get(DcMotorEx.class, "lfm");
 
-            lfm.setDirection(DcMotorEx.Direction.FORWARD);
-            rfm.setDirection(DcMotorEx.Direction.REVERSE);
+        lfm.setDirection(DcMotorEx.Direction.FORWARD);
+        rfm.setDirection(DcMotorEx.Direction.REVERSE);
 
-            lfm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-            rfm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        lfm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        rfm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-            lfm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-            rfm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-*/
+        lfm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        rfm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
+
+        // intake
+        intake = hw.get(DcMotor.class, "intake");
+
+        intake.setDirection(DcMotor.Direction.FORWARD);
+
+        intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
+        intake.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
     }
 
 }

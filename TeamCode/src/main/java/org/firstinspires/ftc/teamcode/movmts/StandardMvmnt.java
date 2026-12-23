@@ -1,6 +1,6 @@
 package org.firstinspires.ftc.teamcode.movmts;
 
-import org.firstinspires.ftc.teamcode.general.Controller;
+
 import org.firstinspires.ftc.teamcode.robot_hardware.Hardware;
 
 public class StandardMvmnt {
@@ -57,5 +57,6 @@ public class StandardMvmnt {
         double max = Math.max(1, Math.max(Math.abs(lf), Math.max(Math.abs(lb), Math.max(Math.abs(rf), Math.abs(rb)))));
         return new double[]{lf / max, lb / max, rf / max, rb / max};
     }
+
 
 }

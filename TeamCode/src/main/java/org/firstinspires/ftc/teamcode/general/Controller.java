@@ -67,23 +67,23 @@ public class Controller {
 
     //anche qui bisogna returnare tutte le cose dichiarate prima
     public double strafe() {
-        return strafe;
+        return shape(driver.right_stick_x);
     }
 
     public double forward() {
-        return forward;
+        return shape(driver.right_stick_y);
     }
 
     public double turn() {
-        return turn;
+        return shape(driver.left_stick_x);
     }
 
-    public double brake() {
-        return brake;
+    public double breek() {
+        return driver.left_trigger;
     }
 
     public boolean accel() {
-        return accel;
+        return driver.left_bumper;
     }
 
     // Elimina lo stick drift e applica la curva mantenendo il segno
@@ -93,4 +93,6 @@ public class Controller {
         if (Math.abs(v) < DEADZONE) return 0.0;
         return Math.copySign(Math.pow(Math.abs(v), PRECISION_FACTOR), v);
     }
+
+
 }

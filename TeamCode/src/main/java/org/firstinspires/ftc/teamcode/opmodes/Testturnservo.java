@@ -12,6 +12,7 @@ import org.firstinspires.ftc.teamcode.general.Robot;
 public class Testturnservo extends LinearOpMode {
 
     Robot robot;
+    Controller controller = new Controller(gamepad1, gamepad2);
     private long tempo;
     private long maxtime;
 

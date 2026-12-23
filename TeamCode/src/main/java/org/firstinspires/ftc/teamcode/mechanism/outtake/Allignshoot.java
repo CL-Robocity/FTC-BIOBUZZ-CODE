@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.mechanism.outtake;
 
+import com.acmerobotics.dashboard.config.Config;
+
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
@@ -7,15 +9,16 @@ import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 import org.firstinspires.ftc.teamcode.robot_hardware.Hardware;
 
 
+@Config
 public class Allignshoot {
     private final Hardware hardware;
 
     // dimensioni campo in mm (366 cm x 366 cm)
     public static final double FIELD_DIMENSION_X = 3660;
     public static final double FIELD_DIMENSION_Y = 3660;
-    private static final double SERVO_RANGE_DEG = 300;   // adatta al tuo servo
-    public static final double SERVO_CENTER = 0.5;      // posizione con torretta dritta
-    private static final double GEAR_RATIO = 0.625; // test, da aggiustare ocn  i cosi rev da provare a montare venerdì in quesot caso 1:2
+    public static double SERVO_RANGE_DEG = 300;   // adatta al tuo servo
+    public static double SERVO_CENTER = 0.5;      // posizione con torretta dritta
+    public static double GEAR_RATIO = 0.625; // test, da aggiustare con i cosi rev da provare a montare venerdì in quesot caso 1:2
     private double x, y, h;// per immagazzinare i dati da pose 2d updatepose
     private static final double TURRET_LIMIT_DEG = 230;
     private double turretAngle = 0;
