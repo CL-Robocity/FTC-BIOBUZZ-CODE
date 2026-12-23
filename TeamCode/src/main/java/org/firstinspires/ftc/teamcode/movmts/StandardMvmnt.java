@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.movmts;
 
 
+import org.firstinspires.ftc.teamcode.general.Controller;
 import org.firstinspires.ftc.teamcode.robot_hardware.Hardware;
 
 public class StandardMvmnt {
