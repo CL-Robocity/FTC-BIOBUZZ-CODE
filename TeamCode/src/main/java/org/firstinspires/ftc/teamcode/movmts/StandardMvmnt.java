@@ -2,7 +2,6 @@ package org.firstinspires.ftc.teamcode.movmts;
 
 import org.firstinspires.ftc.teamcode.general.Controller;
 import org.firstinspires.ftc.teamcode.robot_hardware.Hardware;
-import com.qualcomm.robotcore.hardware.Gamepad;
 
 public class StandardMvmnt {
 
@@ -18,7 +17,7 @@ public class StandardMvmnt {
         double rX = ctrl.turn();
 
         // gestione velocità movimento
-        speedControl(ctrl.accel(), ctrl.breek());
+        speedControl(ctrl.accel(), ctrl.brake());
 
         // la deadzone è già applicata da controller.shape()
 

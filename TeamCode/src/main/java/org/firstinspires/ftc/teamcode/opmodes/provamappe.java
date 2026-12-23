@@ -3,8 +3,8 @@ package org.firstinspires.ftc.teamcode.opmodes;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.teamcode.general.Controller;
 import org.firstinspires.ftc.teamcode.general.Robot;
-import org.firstinspires.ftc.teamcode.general.controller;
 
 @TeleOp(name = "prova mappature", group = "OpModes")
 public class provamappe extends LinearOpMode {
@@ -25,8 +25,8 @@ public class provamappe extends LinearOpMode {
             return; // Termina l'op mode
         }
 
-        controller ctrl = new controller(gamepad1, gamepad2);
-        ctrl.setMapping(controller.Mapping.SINGLEDRIVER);
+        Controller ctrl = new Controller(gamepad1, gamepad2);
+        ctrl.setMapping(Controller.Mapping.SINGLEDRIVER);
 
         waitForStart();
         robot.Start();

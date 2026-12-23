@@ -27,7 +27,7 @@ public class MainTeleOp extends LinearOpMode {
         }
 
         Controller ctrl = new Controller(gamepad1, gamepad2);
-        ctrl.setMapping(controller.Mapping.SINGLEDRIVER);
+        ctrl.setMapping(Controller.Mapping.SINGLEDRIVER);
 
         waitForStart();
         robot.Start();

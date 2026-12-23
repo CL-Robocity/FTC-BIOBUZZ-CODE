@@ -5,8 +5,8 @@ import static org.firstinspires.ftc.teamcode.mechanism.outtake.Allignshoot.SERVO
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.general.Robot;
 import org.firstinspires.ftc.teamcode.general.Controller;
+import org.firstinspires.ftc.teamcode.general.Robot;
 
 @TeleOp(name = "Testturnservo")
 public class Testturnservo extends LinearOpMode {
@@ -34,7 +34,7 @@ public class Testturnservo extends LinearOpMode {
         robot.hardware.turretservo.setPosition(SERVO_CENTER);
 
         Controller ctrl = new Controller(gamepad1, gamepad2);
-        ctrl.setMapping(controller.Mapping.SINGLEDRIVER);
+        ctrl.setMapping(Controller.Mapping.SINGLEDRIVER);
 
         waitForStart();
 
