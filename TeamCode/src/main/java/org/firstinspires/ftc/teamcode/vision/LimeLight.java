@@ -33,18 +33,24 @@ public class LimeLight {
 
 
     public void start() {
-        limelight.start();
+        if (limelight != null) {
+            limelight.start();
+        }
     }
 
 
     public void stop() {
-        limelight.stop();
+        if (limelight != null) {
+            limelight.stop();
+        } else return;
     }
 
 
     public void pipeLineSwitch(int i) {
-        limelight.pipelineSwitch(i);
-        currentPipeLine = i;
+        if (limelight != null) {
+            limelight.pipelineSwitch(i);
+            currentPipeLine = i;
+        } else return;
     }
 
 
@@ -56,21 +62,34 @@ public class LimeLight {
 
 
     public void update() {
-        LLResult result = limelight.getLatestResult();
-        valid = result != null && result.isValid();
+        if (limelight != null) {
+            LLResult result = limelight.getLatestResult();
+            valid = result != null && result.isValid();
 
-        if (valid) {
-            tx = result.getTx();
-            ty = result.getTy();
-            ta = result.getTa();
-            distance = computeDistance(ty);
-        } else {
-            distance = Double.NaN;
+            if (valid) {
+                tx = result.getTx();
+                ty = result.getTy();
+                ta = result.getTa();
+                distance = computeDistance(ty);
+            } else {
+                distance = Double.NaN;
+            }
         }
     }
 
 
-    public boolean isAvailable() {
+    /// true se la Limelight esiste nella config e risponde
+    public boolean isConnected() {
+        return limelight != null && limelight.isConnected();
+    }
+
+    /// true se sta ricevendo risultati (anche senza bersaglio)
+    public boolean isRunning() {
+        return limelight != null && limelight.isRunning();
+    }
+
+    /// true se vede un bersaglio valido (il tuo vecchio isAvailable)
+    public boolean hasTarget() {
         return valid && !Double.isNaN(distance);
     }
 
@@ -89,9 +108,5 @@ public class LimeLight {
     public double getDistance() {
         return distance;
     }
-
-
-    ///----------------------------------------* LOGITECH *----------------------------------------
-
 
 }

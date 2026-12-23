@@ -1,12 +1,12 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
-import static org.firstinspires.ftc.teamcode.shoot.Allignshoot.SERVO_CENTER;//serve per l'avvio
+import static org.firstinspires.ftc.teamcode.mechanism.outtake.Allignshoot.SERVO_CENTER;//serve per l'avvio
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.general.Robot;
-import org.firstinspires.ftc.teamcode.general.controller;
+import org.firstinspires.ftc.teamcode.general.Controller;
 
 @TeleOp(name = "Testturnservo")
 public class Testturnservo extends LinearOpMode {
@@ -33,7 +33,7 @@ public class Testturnservo extends LinearOpMode {
 
         robot.hardware.turretservo.setPosition(SERVO_CENTER);
 
-        controller ctrl = new controller(gamepad1, gamepad2);
+        Controller ctrl = new Controller(gamepad1, gamepad2);
         ctrl.setMapping(controller.Mapping.SINGLEDRIVER);
 
         waitForStart();
@@ -50,10 +50,11 @@ public class Testturnservo extends LinearOpMode {
             telemetry.update();
 
             if (System.currentTimeMillis() - tempo > maxtime) {
-                maxtime = (long) (System.currentTimeMillis() - time);
+                maxtime = (long) (System.currentTimeMillis() - tempo);
             }
             telemetry.addData("tempo loop", System.currentTimeMillis() - tempo);
             telemetry.addData("loop più lungo", maxtime);
+            telemetry.update();
         }
     }
 }

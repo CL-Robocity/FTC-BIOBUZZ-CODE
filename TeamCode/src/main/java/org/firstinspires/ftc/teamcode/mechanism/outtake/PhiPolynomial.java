@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.shoot;
+package org.firstinspires.ftc.teamcode.mechanism.outtake;
 
 public final class PhiPolynomial {
 

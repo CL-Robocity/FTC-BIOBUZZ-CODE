@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.shoot;
+package org.firstinspires.ftc.teamcode.mechanism.outtake;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
@@ -8,7 +8,7 @@ import org.firstinspires.ftc.teamcode.robot_hardware.Hardware;
 
 
 public class Allignshoot {
-    private final Hardware robot;
+    private final Hardware hardware;
 
     // dimensioni campo in mm (366 cm x 366 cm)
     public static final double FIELD_DIMENSION_X = 3660;
@@ -23,14 +23,14 @@ public class Allignshoot {
 
 
     public void updatePose() {
-        Pose2D p = robot.pinpoint.getPosition();
+        Pose2D p = hardware.pinpoint.getPosition();
         x = p.getX(DistanceUnit.MM);
         y = p.getY(DistanceUnit.MM);
         h = p.getHeading(AngleUnit.DEGREES);
     }
 
-    public Allignshoot(Hardware robot) {
-        this.robot = robot;
+    public Allignshoot(Hardware hardware) {
+        this.hardware = hardware;
     }
 
     public double currentangle(double servoactualposition) {
@@ -61,7 +61,7 @@ public class Allignshoot {
         double pos = SERVO_CENTER + angoloServo / SERVO_RANGE_DEG;
         pos = Math.max(0, Math.min(1, pos));
         //gear ratio
-        robot.turretservo.setPosition(pos);
+        hardware.turretservo.setPosition(pos);
 
         telemetry.addData("posizione X", x);
         telemetry.addData("posizione Y", y);
