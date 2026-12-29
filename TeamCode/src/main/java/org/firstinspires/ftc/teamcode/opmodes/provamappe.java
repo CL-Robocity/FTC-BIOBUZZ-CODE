@@ -29,7 +29,6 @@ public class provamappe extends LinearOpMode {
         ctrl.setMapping(Controller.Mapping.SINGLEDRIVER);
 
         waitForStart();
-        robot.Start();
 
         while (opModeIsActive()) {
             robot.Update();
@@ -38,10 +37,7 @@ public class provamappe extends LinearOpMode {
             robot.standardMvmnt.move(ctrl, robot.hardware);
 
 
-            robot.limeLight.pipeLineSwitch(1);
-            telemetry.addData("Colore palla riconosciuto", (robot.limeLight.currentPipeLine == 1) ? "rosso"
-                    : (robot.limeLight.currentPipeLine == 2) ? "Blu"
-                    : "Giallo");
+
             telemetry.update();
         }
 

@@ -9,10 +9,16 @@ import com.qualcomm.robotcore.hardware.Servo;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 
+/**
+ * Inizializza Pinpoint, motori di movimento, servo della torretta, flywheel e
+ * intake, con direzioni e modalità di funzionamento.
+ * <p>
+ * Utilizzo:
+ * new Hardware(hardwareMap, telemetry), con il robot fermo (calibrazione IMU).
+ * Nomi nella configurazione: pinpoint, lf, lb, rf, rb, ts, rfm, lfm, intake.
+ */
+
 public class Hardware {
-    //costruttore di classe
-    public Hardware() {
-    }
 
     // variabile motori di movimento
     public DcMotor lfD; // sinistro avanti

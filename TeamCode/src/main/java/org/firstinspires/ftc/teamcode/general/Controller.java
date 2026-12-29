@@ -2,6 +2,13 @@ package org.firstinspires.ftc.teamcode.general;
 
 import com.qualcomm.robotcore.hardware.Gamepad;
 
+/**
+ * Traduce il gamepad in comandi di guida, con deadzone e curva di risposta sugli stick.
+ *
+ * Utilizzo:
+ * new Controller(gamepad1, gamepad2), poi setMapping(...). A ogni ciclo chiamare
+ * update() e leggere strafe(), forward(), turn(), breek() e accel().
+ */
 public class Controller {
 
     // Elenco delle mappature disponibili
@@ -67,23 +74,23 @@ public class Controller {
 
     //anche qui bisogna returnare tutte le cose dichiarate prima
     public double strafe() {
-        return shape(driver.right_stick_x);
+        return strafe;
     }
 
     public double forward() {
-        return shape(driver.right_stick_y);
+        return forward;
     }
 
     public double turn() {
-        return shape(driver.left_stick_x);
+        return turn;
     }
 
     public double breek() {
-        return driver.left_trigger;
+        return brake;
     }
 
     public boolean accel() {
-        return driver.left_bumper;
+        return accel;
     }
 
     // Elimina lo stick drift e applica la curva mantenendo il segno

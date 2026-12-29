@@ -5,15 +5,25 @@ import com.acmerobotics.dashboard.config.Config;
 import org.firstinspires.ftc.teamcode.robot_hardware.Hardware;
 import org.firstinspires.ftc.teamcode.vision.LimeLight;
 
+/**
+ * Controlla il motore dell'intake. Con autoStop attivo lo ferma quando la
+ * Limelight vede una pallina avversaria grande e in basso nell'immagine
+ * (area >= AREA_BLOCK e Y <= Y_MIN).
+ * <p>
+ * Utilizzo:
+ * Chiamare intakeControl(run, reverse, autoStop) a ogni ciclo. reverse ha la
+ * precedenza su tutto. AREA_BLOCK e Y_MIN si regolano da FTC Dashboard.
+ */
+
 @Config
 public class Intake {
-    private Hardware hardware;
-    private LimeLight limeLight;
+    Hardware hardware;
+    LimeLight limeLight;
 
     private final double POWER = 1.0;
-    public static double AREA_BLOCK = 1.5;
-
-    private boolean holding;
+    public static double AREA_BLOCK = 8.0;
+    public static double Y_MIN = -7.0;
+    public static boolean holding;
 
     public Intake(Hardware hardware, LimeLight limeLight) {
         this.hardware = hardware;
@@ -34,8 +44,9 @@ public class Intake {
         }
 
         if (autoStop) {
-            double ta = limeLight.hasTarget() ? limeLight.getTa() : 0.0;
-            holding = ta >= AREA_BLOCK;
+            double ta = limeLight.getArea();
+            double ty = limeLight.getY();
+            holding = (ta >= AREA_BLOCK) && (ty <= Y_MIN);
         } else {
             holding = false;
         }

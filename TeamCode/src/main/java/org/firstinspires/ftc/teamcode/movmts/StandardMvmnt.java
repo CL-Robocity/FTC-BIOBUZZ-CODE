@@ -4,11 +4,15 @@ package org.firstinspires.ftc.teamcode.movmts;
 import org.firstinspires.ftc.teamcode.general.Controller;
 import org.firstinspires.ftc.teamcode.robot_hardware.Hardware;
 
+/**
+ * Guida mecanum: combina i comandi del Controller nelle potenze dei quattro
+ * motori e gestisce la velocità (normale 0.7, turbo 1, freno fino a 0.1).
+ * <p>
+ * Utilizzo:
+ * Chiamare move(ctrl, robot.hardware) a ogni ciclo, dopo ctrl.update().
+ */
+
 public class StandardMvmnt {
-
-
-    Hardware hardware;
-
     double SPEED = 0.7;
     double speed = SPEED;
 
@@ -24,10 +28,10 @@ public class StandardMvmnt {
 
         // definizione array motori e output movimento motori
         double[] MotArr = MotorOut(lX, lY, rX);
-        hardware.lfD.setPower(MotArr[0] * speed);
-        hardware.lbD.setPower(MotArr[1] * speed);
-        hardware.rfD.setPower(MotArr[2] * speed);
-        hardware.rbD.setPower(MotArr[3] * speed);
+        robot.lfD.setPower(MotArr[0] * speed);
+        robot.lbD.setPower(MotArr[1] * speed);
+        robot.rfD.setPower(MotArr[2] * speed);
+        robot.rbD.setPower(MotArr[3] * speed);
     }
 
     //--------------------------------------------

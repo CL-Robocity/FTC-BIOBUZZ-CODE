@@ -22,7 +22,6 @@ public class AprilTagLogitech extends LinearOpMode {
 
 
         waitForStart();
-        robot.Start();
 
         while (opModeIsActive()) {
             robot.Update();

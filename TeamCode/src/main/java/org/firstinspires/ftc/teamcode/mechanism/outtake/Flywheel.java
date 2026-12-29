@@ -4,6 +4,15 @@ import com.acmerobotics.dashboard.config.Config;
 
 import org.firstinspires.ftc.teamcode.robot_hardware.Hardware;
 
+/**
+ * Controlla in velocità i due motori del flywheel, con coefficienti PIDF
+ * modificabili da FTC Dashboard.
+ * <p>
+ * Utilizzo:
+ * Chiamare flyControl(on, velocità) a ogni ciclo, con la velocità in tick/s
+ * (es. 2700).
+ */
+
 @Config
 public class Flywheel {
     private final Hardware hardware;
@@ -12,9 +21,6 @@ public class Flywheel {
     public static double kd = 0;
     public static double kf = 13.5;
     private double lastKp = Double.NaN, lastKi, lastKd, lastKf;
-
-    // private static final double FlywheelVelocity = 2700;
-
 
     public Flywheel(Hardware hardware) {
         this.hardware = hardware;
@@ -37,12 +43,12 @@ public class Flywheel {
         hardware.lfm.setVelocity(v);
     }
 
-    public void getVelocityRight() {
-        hardware.rfm.getVelocity();
+    public double getVelocityRight() {
+        return hardware.rfm.getVelocity();
     }
 
-    public void getVelocityLeft() {
-        hardware.lfm.getVelocity();
+    public double getVelocityLeft() {
+        return hardware.lfm.getVelocity();
     }
 
 }

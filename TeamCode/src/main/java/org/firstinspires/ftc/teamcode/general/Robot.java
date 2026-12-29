@@ -13,10 +13,19 @@ import org.firstinspires.ftc.teamcode.robot_hardware.Hardware;
 import org.firstinspires.ftc.teamcode.vision.LimeLight;
 import org.firstinspires.ftc.teamcode.vision.Logitech;
 
+/**
+ * Contenitore di tutto il robot: crea e raccoglie hardware, visione (Limelight e
+ * Logitech), torretta, flywheel, intake e movimento.
+ * <p>
+ * Utilizzo:
+ * new Robot(hardwareMap, telemetry) in inizializzazione; Start(alleanza) dopo
+ * waitForStart(); Update() a ogni ciclo; Stop() alla fine.
+ */
+
 public class Robot {
 
     public Hardware hardware;
-    public LimeLight limeLight;
+    public LimeLight limelight;
     public Allignshoot align;
     public StandardMvmnt standardMvmnt;
     public Logitech logitech;
@@ -27,27 +36,27 @@ public class Robot {
 
     public Robot(HardwareMap hw, Telemetry telemetry) throws InterruptedException {
         hardware = new Hardware(hw, telemetry);
-        limeLight = new LimeLight(hw);
+        limelight = new LimeLight(hw);
         align = new Allignshoot(hardware);
         logitech = new Logitech(hw, telemetry);
         flywheel = new Flywheel(hardware);
         standardMvmnt = new StandardMvmnt();
-        intake = new Intake(hardware, limeLight);
+        intake = new Intake(hardware, limelight);
     }
 
     public void Update() {
-        limeLight.update();
+        limelight.update();
         hardware.pinpoint.update();
         align.updatePose();
         logitech.update();
     }
 
-    public void Start() {
-        limeLight.start();
+    public void Start(LimeLight.Alliance alliance) {
+        limelight.start(alliance);
     }
 
     public void Stop() {
-        limeLight.stop();
+        limelight.stop();
         logitech.stop();
     }
 }

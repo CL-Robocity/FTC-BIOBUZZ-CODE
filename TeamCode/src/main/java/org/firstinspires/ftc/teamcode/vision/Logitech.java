@@ -17,6 +17,15 @@ import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Gestisce la webcam Logitech: rileva AprilTag e cluster e invia il video a
+ * FTC Dashboard. Se la camera manca, il resto del robot continua a funzionare.
+ * <p>
+ * Utilizzo:
+ * update() a ogni ciclo, poi getDetectedTags(), getClusterByName(nome) o
+ * getScorableCluster(rossa); stop() alla fine. Nome nella configurazione: Logitech.
+ */
+
 public class Logitech {
 
     private AprilTagProcessor aprilTagProcessor;

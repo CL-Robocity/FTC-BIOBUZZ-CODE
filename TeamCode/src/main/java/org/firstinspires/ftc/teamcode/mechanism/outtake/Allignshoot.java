@@ -8,6 +8,16 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 import org.firstinspires.ftc.teamcode.robot_hardware.Hardware;
 
+/**
+ * Muove il servo della torretta per compensare la rotazione del robot, usando
+ * l'heading del Pinpoint: la torretta mantiene la direzione che aveva all'avvio.
+ * currentangle() è ancora da implementare.
+ * <p>
+ * Utilizzo:
+ * All'avvio mettere la torretta dritta (SERVO_CENTER), poi chiamare
+ * turnservo(telemetry) a ogni ciclo. SERVO_RANGE_DEG, SERVO_CENTER e GEAR_RATIO
+ * si regolano da FTC Dashboard.
+ */
 
 @Config
 public class Allignshoot {
@@ -22,7 +32,6 @@ public class Allignshoot {
     private double x, y, h;// per immagazzinare i dati da pose 2d updatepose
     private static final double TURRET_LIMIT_DEG = 230;
     private double turretAngle = 0;
-
 
 
     public void updatePose() {

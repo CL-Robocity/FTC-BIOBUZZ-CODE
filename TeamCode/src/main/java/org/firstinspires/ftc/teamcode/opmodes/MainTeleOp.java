@@ -9,20 +9,14 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.general.Controller;
 import org.firstinspires.ftc.teamcode.general.Robot;
+import org.firstinspires.ftc.teamcode.mechanism.Intake;
+import org.firstinspires.ftc.teamcode.vision.LimeLight;
 import org.firstinspires.ftc.vision.apriltag.AprilTagClusterDetection;
 
 @TeleOp(name = "TeleOp - FTC", group = "OpModes")
 public class MainTeleOp extends LinearOpMode {
     private double maxTempo;
-
-    private enum Alliance
-    {
-        RED,
-        BLUE
-    }
-
-    private Alliance alliance = Alliance.RED;
-
+    private final LimeLight.Alliance alliance = LimeLight.Alliance.RED;
 
     @Override
     public void runOpMode() throws InterruptedException {
@@ -30,14 +24,15 @@ public class MainTeleOp extends LinearOpMode {
 
         Robot robot;
         Controller controller = new Controller(gamepad1, gamepad2);
+
         try {
 
             telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
             robot = new Robot(hardwareMap, telemetry);
 
-            robot.limeLight.pipeLineSwitch(alliance == Alliance.RED ? 1 : 2);
             robot.hardware.turretservo.setPosition(SERVO_CENTER);
 
+            telemetry.addData("Alleanza", alliance);
             telemetry.addLine("La vespa è in moto e pronta a partire!");
             telemetry.update();
 
@@ -54,7 +49,8 @@ public class MainTeleOp extends LinearOpMode {
 
         waitForStart();
 
-        robot.Start();
+        robot.Start(alliance);
+        robot.limelight.impostaConteggio(0, 0);
 
         while (opModeIsActive()) {
 
@@ -62,12 +58,11 @@ public class MainTeleOp extends LinearOpMode {
             long start = System.nanoTime();
 
             /// Logitech
-            AprilTagClusterDetection target = robot.logitech.getScorableCluster(alliance == Alliance.RED);
+            AprilTagClusterDetection target = robot.logitech.getScorableCluster(alliance == LimeLight.Alliance.RED);
             ctrl.update();
 
             robot.standardMvmnt.move(ctrl, robot.hardware);
 
-            robot.limeLight.pipeLineSwitch(1);
             /// Intake
             robot.intake.intakeControl(true, false, true);
 
@@ -79,14 +74,24 @@ public class MainTeleOp extends LinearOpMode {
             double tempo = ((System.nanoTime()) - start) / 1e6;
             maxTempo = Math.max(maxTempo, tempo);
 
+            /*
+             *  TELEMETRY: Questa è una prova, troppo lunga per le gare
+             */
+
             /// Limelight
-            telemetry.addData("Colore palla riconosciuto", (robot.limeLight.currentPipeLine == 1) ? "rosso"
-                    : (robot.limeLight.currentPipeLine == 2) ? "Blu"
-                    : "Giallo");
-            telemetry.addData("LL collegata", robot.limeLight.isConnected());
-            telemetry.addData("LL running", robot.limeLight.isRunning());
-            telemetry.addData("LL pipeline", robot.limeLight.currentPipeLine);
-            telemetry.addData("LL bersaglio", robot.limeLight.hasTarget());
+            telemetry.addData("Alleanza", alliance);
+            telemetry.addData("LL collegata", robot.limelight.isConnected());
+            telemetry.addData("Conteggio impostato", robot.limelight.conteggioImpostato());
+            telemetry.addData("Gialle", robot.limelight.getGialle());
+            telemetry.addData("Proprie", robot.limelight.getProprie());
+            telemetry.addData("Totale", robot.limelight.getTotale());
+            telemetry.addData("Avversaria visibile", robot.limelight.avversariaVisibile());
+            telemetry.addData("Area (%)", "%.2f", robot.limelight.getArea());
+            telemetry.addData("Y (gradi)", "%.2f", robot.limelight.getY());
+            telemetry.addData("Fotogramma", robot.limelight.getFotogramma());
+            telemetry.addData("Calcolo (ms)", "%.1f", robot.limelight.getTempoCalcoloMs());
+            /// Intake
+            telemetry.addData("Intake", (Intake.holding) ? "Stop" : "Acceso");
             /// Logitech
             telemetry.addData("Rilevamenti", robot.logitech.getDetectedTags().size());
             telemetry.addData("Cluster", (target != null) ? target.metadata.name : "Nessun cluster");
