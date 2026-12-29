@@ -8,6 +8,7 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.mechanism.Intake;
 import org.firstinspires.ftc.teamcode.mechanism.outtake.Allignshoot;
 import org.firstinspires.ftc.teamcode.mechanism.outtake.Flywheel;
+import org.firstinspires.ftc.teamcode.mechanism.outtake.Mira;
 import org.firstinspires.ftc.teamcode.movmts.StandardMvmnt;
 import org.firstinspires.ftc.teamcode.robot_hardware.Hardware;
 import org.firstinspires.ftc.teamcode.vision.LimeLight;
@@ -31,6 +32,7 @@ public class Robot {
     public Logitech logitech;
     public Flywheel flywheel;
     public Intake intake;
+    public Mira mira;
 
     @SuppressLint("NotConstructor")
 
@@ -42,6 +44,7 @@ public class Robot {
         flywheel = new Flywheel(hardware);
         standardMvmnt = new StandardMvmnt();
         intake = new Intake(hardware, limelight);
+        mira = new Mira(hardware);
     }
 
     public void Update() {
@@ -49,6 +52,7 @@ public class Robot {
         hardware.pinpoint.update();
         align.updatePose();
         logitech.update();
+        mira.update();
     }
 
     public void Start(LimeLight.Alliance alliance) {

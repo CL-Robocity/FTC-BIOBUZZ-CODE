@@ -64,6 +64,13 @@ public class Allignshoot {
         return target;
     }
 
+    // Punta la torretta a un angolo rispetto al fronte del robot (gradi, antiorario positivo)
+    public void punta(double gradi) {
+        turretAngle = closestEquivalent(gradi, turretAngle);
+        double pos = SERVO_CENTER + turretAngle * GEAR_RATIO / SERVO_RANGE_DEG;
+        hardware.turretservo.setPosition(Math.max(0, Math.min(1, pos)));
+    }
+
     public void turnservo(Telemetry telemetry) {
         updatePose();
         double target = -h; //-h per compensare la rotazione del tobot

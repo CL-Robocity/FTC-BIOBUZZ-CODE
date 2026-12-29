@@ -55,12 +55,14 @@ public class MainTeleOp extends LinearOpMode {
         while (opModeIsActive()) {
 
             robot.Update();
+
             long start = System.nanoTime();
 
             /// Logitech
             AprilTagClusterDetection target = robot.logitech.getScorableCluster(alliance == LimeLight.Alliance.RED);
-            ctrl.update();
 
+            /// Controlli e movimento
+            ctrl.update();
             robot.standardMvmnt.move(ctrl, robot.hardware);
 
             /// Intake
@@ -73,6 +75,9 @@ public class MainTeleOp extends LinearOpMode {
             /// Calcolo del tempo di loop
             double tempo = ((System.nanoTime()) - start) / 1e6;
             maxTempo = Math.max(maxTempo, tempo);
+
+            /// Torretta
+            robot.align.punta(robot.mira.direzione);
 
             /*
              *  TELEMETRY: Questa è una prova, troppo lunga per le gare
@@ -96,12 +101,15 @@ public class MainTeleOp extends LinearOpMode {
             telemetry.addData("Rilevamenti", robot.logitech.getDetectedTags().size());
             telemetry.addData("Cluster", (target != null) ? target.metadata.name : "Nessun cluster");
             /// Allineamento torretta
-            robot.align.turnservo(telemetry);
+            telemetry.addData("x, y (m)", "%.2f, %.2f", robot.mira.x, robot.mira.y);
+            telemetry.addData("Distanza (m)", "%.2f", robot.mira.distanza);
+            telemetry.addData("Angolo di tiro", "%.1f", robot.mira.angolo);
+            telemetry.addData("Torretta", "%.1f", robot.mira.direzione);
             /// Utilities
             telemetry.addData("Tempo loop", tempo);
             telemetry.addData("Loop più lungo: ", maxTempo);
             telemetry.update();
         }
-
+        robot.Stop();
     }
 }
