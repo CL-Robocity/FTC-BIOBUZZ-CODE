@@ -2,7 +2,7 @@ package org.firstinspires.ftc.teamcode.RobotHardware;
 
 import android.util.Size;
 
-import com.acmerobotics.dashboard.FtcDashboard;
+
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
@@ -52,7 +52,6 @@ public class RobotVisionPortal {
                 .enableLiveView(DEBUGGING)
                 .build();
 
-        if (DEBUGGING) FtcDashboard.getInstance().startCameraStream(visionPortal, 24);
     }
 
     // ══════════════════════════════════════════════════════════════════

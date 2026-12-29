@@ -79,9 +79,12 @@ public class Autonoma extends LinearOpMode {
                 MotionUtils.goPark(this, follower, actions, config.park);
             }
         } finally {
-            // Fermo sempre il follower, anche con STOP o eccezione
-            follower.stop();   // ripristina anche il limite di velocita'
+            com.pedropathing.math.Pose end = follower.pose();
+            PoseStorage.save(hardwareMap.appContext, end.x(), end.y(), end.heading());
+
+            follower.stop();
         }
+
     }
 
     private double normalizeAngleDeg(double angle) {
